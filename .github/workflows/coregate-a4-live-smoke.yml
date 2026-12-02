@@ -1,0 +1,37 @@
+name: Verify public CoreGate Global A4 website deployment
+on:
+  push:
+    paths:
+      - '.github/workflows/coregate-a4-live-smoke.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify production homepage, 36-photo archive, and video
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://www.coregateglobal.com"
+          ok=0
+          for n in $(seq 1 12); do
+            if curl --retry 1 -fsSL --max-time 20 "$URL/index.html?coregate_live_check=$GITHUB_SHA-$n" -o /tmp/coregate-home.html && grep -q 'assets/cg-site.css' /tmp/coregate-home.html; then
+              ok=1
+              break
+            fi
+            sleep 12
+          done
+          test "$ok" -eq 1 || (echo 'Homepage not yet deployed to public domain' && exit 1)
+          curl -fsSL --max-time 30 "$URL/projects/shanghai-next-stage.html?coregate_live_check=$GITHUB_SHA" -o /tmp/coregate-project.html
+          grep -q 'archive-stage' /tmp/coregate-project.html
+          grep -q 'archive-audience' /tmp/coregate-project.html
+          grep -q 'archive-people' /tmp/coregate-project.html
+          test "$(grep -o 'class="archive-tile' /tmp/coregate-project.html | wc -l)" -eq 36
+          for name in stage-01 audience-05 people-03; do
+            code="$(curl -sL -o /dev/null -w '%{http_code}' --max-time 20 "$URL/assets/cg-img/archive/$name.webp")"
+            test "$code" = 200 || (echo "Missing image: $name HTTP $code" && exit 1)
+          done
+          curl -fsSL --range 0-1023 --max-time 30 "$URL/assets/cg-video/event-highlight-01.mp4" -o /tmp/video-smoke.mp4
+          test -s /tmp/video-smoke.mp4
+          echo 'PASS: homepage, project page, 36 photo references, sampled images and MP4 are public'
