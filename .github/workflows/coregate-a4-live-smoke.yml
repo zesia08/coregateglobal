@@ -27,7 +27,7 @@ jobs:
           grep -q 'archive-stage' /tmp/coregate-project.html
           grep -q 'archive-audience' /tmp/coregate-project.html
           grep -q 'archive-people' /tmp/coregate-project.html
-          test "$(grep -o 'class="archive-tile' /tmp/coregate-project.html | wc -l)" -eq 36
+          test "$(grep -o 'data-img="../assets/cg-img/archive/' /tmp/coregate-project.html | wc -l)" -eq 36
           for name in stage-01 audience-05 people-03; do
             code="$(curl -sL -o /dev/null -w '%{http_code}' --max-time 20 "$URL/assets/cg-img/archive/$name.webp")"
             test "$code" = 200 || (echo "Missing image: $name HTTP $code" && exit 1)
