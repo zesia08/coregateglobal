@@ -1,0 +1,36 @@
+name: Assemble original K-POP event highlight video
+on:
+  push:
+    paths:
+      - '.github/workflows/coregate-video-assemble.yml'
+      - 'assets/cg-video/parts/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Reconstruct and validate complete 72-second H264/AAC event film
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(find assets/cg-video/parts -name 'part-*.b64' | wc -l)" -eq 33
+          cat assets/cg-video/parts/part-*.b64 | tr -d '\n\r ' | base64 --decode > assets/cg-video/event-highlight-01.mp4
+          echo '663d8cb0a511de62e4da3cd8d74a9b342aa8700cee048ae6ca0eec6c68d9b9c2  assets/cg-video/event-highlight-01.mp4' | sha256sum --check
+          test "$(stat -c %s assets/cg-video/event-highlight-01.mp4)" -eq 6042713
+          file assets/cg-video/event-highlight-01.mp4 | grep -q 'ISO Media'
+      - name: Publish validated MP4 without altering existing pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f assets/cg-video/event-highlight-01.mp4
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish verified original K-POP event highlight film'
+            git push origin HEAD:main
+          fi
