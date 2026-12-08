@@ -243,7 +243,6 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 
 .site-footer { padding: 62px 0 22px; background: #090a09; color: #858983; }
 .footer-grid { display: grid; grid-template-columns: 1.35fr .9fr .75fr auto; gap: 50px; }
-.footer-brand img { width: 154px; height: auto; padding: 10px 14px; border-radius: 18px; background: #f4f1e8; }
 .footer-grid strong { color: #d8dad5; font-size: 9px; letter-spacing: .12em; }
 .footer-grid p { margin-top: 15px; font-size: 11px; line-height: 1.8; }
 .footer-links { display: flex; flex-direction: column; gap: 10px; font-size: 10px; }
