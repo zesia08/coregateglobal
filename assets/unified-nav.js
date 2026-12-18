@@ -1,0 +1,3 @@
+/* Synchronize ARIA-expanded on desktop navigation; links remain usable without JS. */
+(()=>{function init(){document.querySelectorAll('.cg-nav-group').forEach(g=>{const link=g.querySelector('.cg-nav-main');const set=open=>link?.setAttribute('aria-expanded',open?'true':'false');g.addEventListener('mouseenter',()=>set(true));g.addEventListener('mouseleave',()=>set(false));g.addEventListener('focusin',()=>set(true));g.addEventListener('focusout',()=>requestAnimationFrame(()=>set(g.contains(document.activeElement))));});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
