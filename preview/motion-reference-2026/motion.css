@@ -27,3 +27,121 @@
 .map-office-address b{color:#3a99a8;font-size:10px;letter-spacing:.04em}
 @media(max-width:1100px){.footer .grid{grid-template-columns:1fr 1fr 1.25fr;gap:21px}}
 @media(max-width:700px){.footer .grid{grid-template-columns:1fr}.office-location address{font-size:13px}}
+
+
+/* FIRST-SCREEN AI CREATIVE REFRESH | 2026-12-20
+   Preserve the approved hero layout and all lower sections. */
+.hero-road{
+  background:
+    radial-gradient(ellipse at 53% 34%,rgba(255,255,255,.30),transparent 50%),
+    linear-gradient(180deg,#64c7e8 0%,#9bdef0 49%,#e2f7fa 100%);
+  isolation:isolate;
+}
+.hero-road::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 72% 38%,rgba(255,255,255,.24),transparent 35%);
+}
+.hero-road .skyline{
+  height:56%;bottom:-2%;z-index:1;object-fit:cover;object-position:center 48%;
+  mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.30) 13%,#000 29%,#000 100%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.30) 13%,#000 29%,#000 100%);
+  filter:saturate(1.12) contrast(1.04);
+  will-change:auto;
+}
+.hero-road .road-title{z-index:7}
+.hero-road .road-title h1{color:#153647;text-shadow:0 2px 22px rgba(255,255,255,.22)}
+.hero-road .road-title .hash{color:#3f778a}
+.hero-road .road-curve{
+  width:min(880px,76vw);height:260px;top:38%;z-index:5;
+  overflow:visible;filter:drop-shadow(0 4px 9px rgba(20,75,93,.18));
+}
+.road-curve .route-shadow{
+  stroke:#fff;stroke-opacity:.57;stroke-width:11;stroke-linecap:round;
+  fill:none;stroke-dasharray:none;
+}
+.road-curve .route-glow{
+  stroke:#4fd6ed;stroke-opacity:.42;stroke-width:10;stroke-linecap:round;
+  fill:none;stroke-dasharray:none;filter:url(#routeBlur);
+}
+.road-curve .route-core{
+  fill:none;stroke:url(#routeLine);stroke-width:3.6;stroke-linecap:round;
+  stroke-dasharray:none;
+}
+.road-curve .route-dash{
+  fill:none;stroke:#ffffff;stroke-width:2.05;stroke-linecap:round;
+  stroke-dasharray:3 19;opacity:.95;
+  animation:route-drift 13s linear infinite;
+}
+.road-curve .route-point-halo{
+  fill:none;stroke:#e8fbff;stroke-width:1.5;opacity:.62;
+}
+.road-curve .route-point-outer{
+  fill:#fff;stroke:#6bbac9;stroke-width:2;
+  filter:drop-shadow(0 2px 6px rgba(24,75,93,.25));
+}
+.road-curve .route-point-center{fill:#dcb87f;stroke:#fff;stroke-width:1.7}
+.road-curve .route-spark{fill:#f6feff;opacity:.9}
+.hero-road .curve-label{
+  z-index:8;display:flex;gap:10px;align-items:center;line-height:1.35;
+  padding:11px 15px 11px 11px;border-radius:14px;white-space:nowrap;
+  background:linear-gradient(135deg,rgba(255,255,255,.93),rgba(230,249,252,.76));
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 10px 30px rgba(24,79,94,.13),inset 0 1px 0 rgba(255,255,255,.85);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  color:#23495a;font-size:11.5px;letter-spacing:-.025em;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.hero-road .curve-label:hover{
+  transform:translateY(-5px);
+  box-shadow:0 14px 30px rgba(22,77,93,.19);
+}
+.hero-road .curve-label .route-index{
+  display:grid;place-items:center;flex:none;width:30px;height:30px;
+  border-radius:10px;background:linear-gradient(135deg,#9cdaeb,#5bb3ca);
+  color:white;font-size:10px;letter-spacing:.06em;font-weight:850;
+}
+.hero-road .curve-label .route-name{display:block;font-weight:850;font-size:12px}
+.hero-road .curve-label small{display:block;color:#779ba7;font-size:8px;letter-spacing:.055em;margin-top:3px}
+.hero-road .curve-label.one{left:17%;top:49%}
+.hero-road .curve-label.two{left:35%;top:36%}
+.hero-road .curve-label.three{left:53%;top:55%}
+.hero-road .curve-label.four{left:74%;top:43%}
+.hero-road .scroll-cue{color:#2d687f;z-index:8}
+@keyframes route-drift{from{stroke-dashoffset:0}to{stroke-dashoffset:-176}}
+@media(max-width:1050px){
+ .hero-road .road-curve{top:42%;width:min(790px,86vw)}
+ .hero-road .curve-label.one{left:11%;top:49%}
+ .hero-road .curve-label.two{left:33%;top:37%}
+ .hero-road .curve-label.three{left:53%;top:57%}
+ .hero-road .curve-label.four{left:76%;top:43%}
+ .hero-road .curve-label{padding:8px 10px 8px 8px;gap:7px;border-radius:11px}
+ .hero-road .curve-label .route-index{width:26px;height:26px}
+}
+@media(max-width:800px){
+ .hero-road .road-curve{width:92%;top:42%;height:200px}
+ .hero-road .skyline{height:49%;object-position:center center}
+ .hero-road .curve-label{padding:7px 9px 7px 7px;font-size:10px}
+ .hero-road .curve-label small{font-size:7px}
+ .hero-road .curve-label .route-name{font-size:10px}
+ .hero-road .curve-label .route-index{width:24px;height:24px}
+ .hero-road .curve-label.one{left:9%;top:46%}
+ .hero-road .curve-label.two{left:33%;top:35%}
+ .hero-road .curve-label.three{left:48%;top:56%}
+ .hero-road .curve-label.four{left:72%;top:44%}
+}
+@media(max-width:540px){
+ .hero-road .road-curve{top:42%;width:96%;height:210px}
+ .hero-road .skyline{height:45%;bottom:0}
+ .hero-road .curve-label{padding:5px 7px 5px 5px;gap:4px;border-radius:9px}
+ .hero-road .curve-label .route-index{width:20px;height:20px;font-size:8px;border-radius:6px}
+ .hero-road .curve-label .route-name{font-size:9px}
+ .hero-road .curve-label small{display:none}
+ .hero-road .curve-label.one{left:5%;top:48%}
+ .hero-road .curve-label.two{left:31%;top:38%}
+ .hero-road .curve-label.three{left:43%;top:59%}
+ .hero-road .curve-label.four{left:72%;top:46%}
+}
+@media(prefers-reduced-motion:reduce){
+ .road-curve .route-dash{animation:none}
+ .hero-road .curve-label{transition:none}
+}
