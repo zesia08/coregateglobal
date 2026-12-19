@@ -43,3 +43,24 @@
 .inquiry-privacy-note{font-size:12px;border:1px solid #e0ded8;border-radius:5px;padding:11px 14px;color:#526476;background:#f7f6f2;margin:-9px 0 20px;line-height:1.7}
 .inquiry-privacy-note summary{cursor:pointer;font-weight:750;color:#2a4b65}
 .inquiry-privacy-note p{margin:10px 0 0}
+
+
+/* LANGUAGE VISIBILITY FIX (business inquiry only).
+   The shared navigation stylesheet intentionally scopes its language rules
+   to the navigation. Content in this section must have its own rules.
+   Exactly one translated span is visible for the selected html[lang].
+   Explicit !important beats older homepage rules and nested inline spans. */
+.home-inquiry .lang-en,
+.home-inquiry .lang-zh{display:none!important}
+html[lang="ko"] .home-inquiry .lang-ko{display:inline!important}
+html[lang="ko"] .home-inquiry .lang-en,
+html[lang="ko"] .home-inquiry .lang-zh{display:none!important}
+html[lang="en"] .home-inquiry .lang-ko,
+html[lang="en"] .home-inquiry .lang-zh{display:none!important}
+html[lang="en"] .home-inquiry .lang-en{display:inline!important}
+html[lang="zh-CN"] .home-inquiry .lang-ko,
+html[lang="zh-CN"] .home-inquiry .lang-en,
+html[lang="zh"] .home-inquiry .lang-ko,
+html[lang="zh"] .home-inquiry .lang-en{display:none!important}
+html[lang="zh-CN"] .home-inquiry .lang-zh,
+html[lang="zh"] .home-inquiry .lang-zh{display:inline!important}
