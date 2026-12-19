@@ -58,3 +58,10 @@
 .project-main .gallery-item img,.project-main .project-cover img{object-fit:contain!important}
 .project-main .gallery-item{overflow:visible}
 @media(prefers-reduced-motion:reduce){.cg-editorial *{scroll-behavior:auto!important}}
+
+/* Responsive two-column case directory, without an inline fixed grid width. */
+.cg-editorial .cg-ed-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.cg-editorial .cg-ed-archive-grid{grid-template-columns:1fr}}
+/* Show original photos in full: avoid cropping faces or bodies in hero and event images. */
+body[data-page="case"] :is(.case-photo-band img,.case-mosaic img,.gallery-card img,.case-stage-hero img,.archive-photo-grid img){object-fit:contain!important;object-position:center!important;background:#e6e5e1!important}
+body[data-page="case"] .case-photo-band,.gallery-card,.case-mosaic{background:#e6e5e1}
