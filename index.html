@@ -14,7 +14,7 @@
 <meta property="og:title" content="CoreGate Global | 한국·중국 시장 운영과 K-콘텐츠 실행">
 <meta property="og:description" content="코어게이트 글로벌의 실제 수행 프로젝트와 상하이 K-POP NEXT STAGE 현장 기록.">
 <meta property="og:image" content="https://www.coregateglobal.com/assets/cg-img/hero-stage.webp">  <link rel="stylesheet" href="assets/category-pages.css">
-<link rel="stylesheet" href="assets/unified-nav.css"></head>
+<link rel="stylesheet" href="assets/unified-nav.css"><link rel="stylesheet" href="assets/business-inquiry.css"></head>
 <body data-page="home">
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="header" id="header">
@@ -164,9 +164,45 @@
   </div>
  </section>
  <section class="home-inquiry" id="contact" aria-labelledby="inquiry-title">
-  <div class="wrap">
-   <h2 id="inquiry-title" data-i18n="inquiryTitle">사업 문의</h2>
-   <p data-i18n="inquiryDetail">회사명과 제품 또는 서비스, 현재 진행 단계, 필요한 업무를 알려주세요. 희망 일정이 정해졌다면 함께 보내주세요.</p>
+  <div class="wrap inquiry-layout">
+    <div class="inquiry-intro">
+      <p class="inquiry-eyebrow">CONTACT / BUSINESS INQUIRY</p>
+      <h2 id="inquiry-title"><span class="lang-ko">어떤 협업을<br>준비하고 계신가요?</span><span class="lang-en">What kind of<br>partnership do you have in mind?</span><span class="lang-zh">您正在筹备<br>哪种合作？</span></h2>
+      <p class="inquiry-lead"><span class="lang-ko">간단한 사업 현황과 필요한 업무를 남겨주세요. 제품·일정·예산이 모두 정해지지 않았더라도 현재 상황부터 이야기하실 수 있습니다.</span><span class="lang-en">Tell us about your project and the support you need. You can reach out even before your plans, dates or budget are final.</span><span class="lang-zh">请简要介绍您的项目及所需支持。即使时间和预算尚未确定，也欢迎先沟通。</span></p>
+      <div class="inquiry-contact-aside">
+        <p class="inquiry-mini-label"><span class="lang-ko">문의 이메일</span><span class="lang-en">Direct email</span><span class="lang-zh">联系邮箱</span></p>
+        <a href="mailto:zesia@coregateglobal.com">zesia@coregateglobal.com ↗</a>
+        <p class="inquiry-aside-note"><span class="lang-ko">사업 관련 문의는 이메일로 접수합니다. 아래 양식은 내용을 정리하여 메일 작성창을 열어줍니다.</span><span class="lang-en">Inquiries are received by email. The form prepares an email draft in your mail application.</span><span class="lang-zh">商务咨询通过电子邮件接收。填写表单后会在邮件应用中生成草稿。</span></p>
+      </div>
+    </div>
+    <div class="inquiry-card">
+      <p class="inquiry-card-heading"><span class="lang-ko">협업 상담 신청</span><span class="lang-en">Partnership inquiry</span><span class="lang-zh">合作咨询</span></p>
+      <p class="inquiry-card-description"><span class="lang-ko">필수 항목만 간단히 작성해 주세요.</span><span class="lang-en">Please complete the required fields.</span><span class="lang-zh">请填写必填信息。</span></p>
+      <form id="business-inquiry-form" class="inquiry-form" novalidate>
+        <div class="inquiry-field"><label for="inq-company"><span class="lang-ko">회사명 / 브랜드명</span><span class="lang-en">Company / Brand</span><span class="lang-zh">公司 / 品牌名称</span><em>*</em></label><input id="inq-company" name="company" required maxlength="100" autocomplete="organization" placeholder="회사명 또는 브랜드명"></div>
+        <div class="inquiry-row">
+          <div class="inquiry-field"><label for="inq-name"><span class="lang-ko">담당자명</span><span class="lang-en">Contact name</span><span class="lang-zh">联系人</span><em>*</em></label><input id="inq-name" name="name" required maxlength="70" autocomplete="name" placeholder="성함"></div>
+          <div class="inquiry-field"><label for="inq-email"><span class="lang-ko">이메일</span><span class="lang-en">Email</span><span class="lang-zh">电子邮箱</span><em>*</em></label><input id="inq-email" type="email" name="email" required maxlength="160" autocomplete="email" placeholder="name@company.com"></div>
+        </div>
+        <div class="inquiry-field"><label for="inq-phone"><span class="lang-ko">연락처 (선택)</span><span class="lang-en">Phone (optional)</span><span class="lang-zh">电话（选填）</span></label><input id="inq-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+82 / +86"></div>
+        <fieldset class="inquiry-field inquiry-category"><legend><span class="lang-ko">문의 분야</span><span class="lang-en">Inquiry type</span><span class="lang-zh">合作方向</span><em>*</em></legend>
+          <div class="inquiry-choice-grid">
+            <label class="inquiry-choice"><input type="radio" name="category" value="한중 유통" required><span><span class="lang-ko">한중 유통</span><span class="lang-en">Korea–China commerce</span><span class="lang-zh">中韩流通</span></span></label>
+            <label class="inquiry-choice"><input type="radio" name="category" value="K-POP 문화사업"><span><span class="lang-ko">K-POP 문화사업</span><span class="lang-en">K-POP & Culture</span><span class="lang-zh">K-POP文化事业</span></span></label>
+            <label class="inquiry-choice"><input type="radio" name="category" value="인플루언서 교육"><span><span class="lang-ko">인플루언서 교육</span><span class="lang-en">Creator education</span><span class="lang-zh">达人教育</span></span></label>
+            <label class="inquiry-choice"><input type="radio" name="category" value="인플루언서 운영"><span><span class="lang-ko">인플루언서 운영</span><span class="lang-en">Creator operations</span><span class="lang-zh">达人运营</span></span></label>
+            <label class="inquiry-choice"><input type="radio" name="category" value="기타 협업"><span><span class="lang-ko">기타 협업</span><span class="lang-en">Other collaboration</span><span class="lang-zh">其他合作</span></span></label>
+          </div>
+        </fieldset>
+        <div class="inquiry-field"><label for="inq-details"><span class="lang-ko">문의 내용</span><span class="lang-en">Project details</span><span class="lang-zh">咨询内容</span><em>*</em></label><textarea id="inq-details" name="details" required minlength="10" maxlength="3000" rows="5" placeholder="제품/서비스, 현재 진행 상황, 희망 일정, 필요한 업무를 적어주세요."></textarea></div>
+        <label class="inquiry-consent"><input id="inq-consent" name="privacy" type="checkbox" required><span><span class="lang-ko">[필수] 문의 회신을 위한 개인정보 수집·이용에 동의합니다.</span><span class="lang-en">[Required] I agree to the use of my details for responding to this inquiry.</span><span class="lang-zh">[必选] 同意为回复咨询而使用所填写的个人信息。</span> <a href="#inquiry-privacy-note"><span class="lang-ko">수집·이용 안내 보기 ↓</span><span class="lang-en">Privacy notice ↓</span><span class="lang-zh">查看收集使用说明 ↓</span></a></span></label>
+        <details class="inquiry-privacy-note" id="inquiry-privacy-note"><summary><span class="lang-ko">문의 정보 수집·이용 안내</span><span class="lang-en">Inquiry data notice</span><span class="lang-zh">咨询信息收集说明</span></summary><p><span class="lang-ko">수집 항목: 회사/브랜드명, 담당자 이름, 이메일, 선택 연락처, 문의 분야·내용. 목적: 사업 협업 문의 확인 및 회신. 이 양식은 정보를 서버에 저장하지 않고, 이용자 이메일 프로그램에 작성 내용을 전달합니다. 메일 전송 이후의 정보 처리는 코어게이트글로벌의 실제 이메일 운영 및 관련 법령에 따릅니다. 개인정보 관련 문의·정정·삭제 요청은 zesia@coregateglobal.com으로 보내주세요.</span><span class="lang-en">Details: company, contact name, email, optional phone, category and message. Purpose: responding to business inquiries. The form does not store information on a web server; it prepares an email in your mail application. Email handling follows applicable law. Privacy inquiries: zesia@coregateglobal.com.</span><span class="lang-zh">收集信息：公司/品牌、联系人、邮箱、选填电话、咨询类别与内容；用途：回复商务咨询。本表单不会将数据保存至网站服务器，仅在用户邮箱中准备邮件。发送后的邮件信息处理须符合相关法律。隐私咨询：zesia@coregateglobal.com。</span></p></details>
+        <button class="inquiry-submit" type="submit"><span class="lang-ko">문의 이메일 작성하기</span><span class="lang-en">Prepare inquiry email</span><span class="lang-zh">生成咨询邮件</span> <span aria-hidden="true">↗</span></button>
+        <p class="inquiry-send-note"><span class="lang-ko">버튼을 누르면 이메일 프로그램이 열립니다. 메일에서 ‘보내기’를 눌러야 접수됩니다. 자동 접수 기능은 아닙니다.</span><span class="lang-en">Your email app opens with a prepared message. Please press Send in that app. This is not automatic submission.</span><span class="lang-zh">点击后打开邮箱草稿，请在邮件应用中手动发送。本表单不会自动提交。</span></p>
+        <p id="inquiry-feedback" class="inquiry-feedback" aria-live="polite"></p>
+        <button id="inquiry-copy" class="inquiry-copy" type="button"><span class="lang-ko">메일 프로그램이 없나요? 문의 내용 복사하기</span><span class="lang-en">No mail app? Copy inquiry text</span><span class="lang-zh">无法打开邮箱？复制咨询内容</span></button>
+      </form>
+    </div>
   </div>
  </section>
 </main>
@@ -194,4 +230,4 @@
   <p class="home-footer-copyright">© 2026 CoreGate Global</p>
  </div>
 </footer>
-<script src="assets/unified-nav.js" defer></script></body></html>
+<script src="assets/unified-nav.js" defer></script><script src="assets/business-inquiry.js" defer></script></body></html>
