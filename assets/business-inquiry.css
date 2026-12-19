@@ -1,0 +1,41 @@
+/* Homepage inquiry form: standalone styling, approved global header and hero untouched. */
+.home-inquiry{background:#f3f0e9;color:#1e3145;padding:clamp(76px,8vw,124px) 0!important;scroll-margin-top:88px}
+.home-inquiry .inquiry-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(35px,6vw,104px);align-items:start}
+.inquiry-eyebrow{color:#a78150;font-size:12px;letter-spacing:.16em;font-weight:850;margin:0 0 21px}
+.home-inquiry h2{font-size:clamp(36px,3.6vw,55px);letter-spacing:-.055em;line-height:1.22;margin:0;color:#182c42;word-break:keep-all}
+.inquiry-intro .inquiry-lead{font-size:16px;line-height:1.92;margin:26px 0 0;max-width:470px;color:#536273}
+.inquiry-contact-aside{margin-top:clamp(45px,6vw,90px);padding-top:26px;border-top:1px solid #cfc8bc}
+.inquiry-mini-label{font-size:12px;font-weight:800;letter-spacing:.045em;color:#846843;margin-bottom:11px}
+.inquiry-contact-aside>a{font-size:clamp(18px,2vw,25px);font-weight:800;color:#213d56;word-break:break-word}
+.inquiry-contact-aside>a:hover{text-decoration:underline}
+.inquiry-aside-note{font-size:12px;line-height:1.75;color:#6b7680;margin-top:16px;max-width:440px}
+.inquiry-card{background:#fffdf9;padding:clamp(26px,3.6vw,50px);border:1px solid #ded8cc;box-shadow:0 16px 48px rgba(27,43,58,.065);border-radius:8px}
+.inquiry-card-heading{font-size:clamp(23px,2vw,30px);font-weight:800;letter-spacing:-.04em;color:#1f3348;margin:0 0 9px}
+.inquiry-card-description{font-size:13px;color:#647385;margin:0 0 30px}
+.inquiry-form{display:block}
+.inquiry-field{margin:0 0 19px;border:0;padding:0;min-width:0}
+.inquiry-field>label,.inquiry-field>legend{display:block;font-weight:750;font-size:13px;line-height:1.5;color:#27394d;margin-bottom:9px}
+.inquiry-field em{font-style:normal;color:#ae6c48;padding-left:4px}
+.inquiry-field input:not([type=radio]),.inquiry-field textarea{display:block;width:100%;border:1px solid #cfd5d9;border-radius:5px;padding:12px 14px;outline:none;background:#fff;color:#1d2f44;font-family:inherit;font-size:14px;line-height:1.5;min-height:47px;transition:border-color .15s,box-shadow .15s}
+.inquiry-field textarea{resize:vertical;min-height:135px}
+.inquiry-field input:not([type=radio]):focus,.inquiry-field textarea:focus{border-color:#466d8a;box-shadow:0 0 0 3px rgba(77,112,135,.15)}
+.inquiry-field input::placeholder,.inquiry-field textarea::placeholder{color:#94a0aa;font-weight:400}
+.inquiry-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.inquiry-category{margin-top:5px}
+.inquiry-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.inquiry-choice{display:flex;align-items:center;gap:10px;min-height:47px;cursor:pointer;border:1px solid #d8dcd9;border-radius:5px;padding:11px 13px;background:#fff;color:#394a5e;font-size:12.5px;font-weight:650;line-height:1.4}
+.inquiry-choice:has(input:checked){border-color:#24445f;background:#eef2f5;color:#18364e}
+.inquiry-choice input,.inquiry-consent input{accent-color:#203a50;flex:none}
+.inquiry-choice input{width:16px;height:16px;margin:0}
+.inquiry-consent{display:flex;align-items:flex-start;gap:10px;margin:24px 0 22px;font-size:12px;color:#58677a;line-height:1.65;cursor:pointer}
+.inquiry-consent input{margin-top:3px;width:16px;height:16px}
+.inquiry-consent a{color:#214e74;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.inquiry-submit{width:100%;display:flex;justify-content:center;align-items:center;gap:22px;background:#20394e;color:#fff;padding:16px 22px;min-height:53px;font-family:inherit;font-size:15px;font-weight:800;border:0;border-radius:5px;cursor:pointer;transition:background .18s}
+.inquiry-submit:hover,.inquiry-submit:focus-visible{background:#345b79}
+.inquiry-send-note{font-size:11px;line-height:1.7;color:#76818c;margin:12px 0 0}
+.inquiry-feedback{font-size:12px;line-height:1.75;margin:10px 0 0;color:#385c76;min-height:0}
+.inquiry-feedback:empty{display:none}
+.inquiry-copy{border:0;padding:5px 0;color:#3b5f7b;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;font-family:inherit;margin-top:8px}
+.inquiry-copy:hover{color:#142d46}
+@media(max-width:940px){.home-inquiry .inquiry-layout{grid-template-columns:1fr;gap:37px}.inquiry-contact-aside{margin-top:28px}}
+@media(max-width:600px){.home-inquiry{padding:60px 0!important}.inquiry-card{padding:24px 18px}.home-inquiry h2{font-size:36px}.inquiry-row,.inquiry-choice-grid{grid-template-columns:1fr}.inquiry-intro .inquiry-lead{font-size:14px;margin-top:17px}.inquiry-contact-aside>a{font-size:20px}}
