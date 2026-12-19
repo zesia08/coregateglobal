@@ -39,3 +39,7 @@
 .inquiry-copy:hover{color:#142d46}
 @media(max-width:940px){.home-inquiry .inquiry-layout{grid-template-columns:1fr;gap:37px}.inquiry-contact-aside{margin-top:28px}}
 @media(max-width:600px){.home-inquiry{padding:60px 0!important}.inquiry-card{padding:24px 18px}.home-inquiry h2{font-size:36px}.inquiry-row,.inquiry-choice-grid{grid-template-columns:1fr}.inquiry-intro .inquiry-lead{font-size:14px;margin-top:17px}.inquiry-contact-aside>a{font-size:20px}}
+
+.inquiry-privacy-note{font-size:12px;border:1px solid #e0ded8;border-radius:5px;padding:11px 14px;color:#526476;background:#f7f6f2;margin:-9px 0 20px;line-height:1.7}
+.inquiry-privacy-note summary{cursor:pointer;font-weight:750;color:#2a4b65}
+.inquiry-privacy-note p{margin:10px 0 0}
