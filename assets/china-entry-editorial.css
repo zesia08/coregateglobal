@@ -64,3 +64,17 @@
 
 /* Preserve the complete original photos in the China market entry page. */
 .china-entry-page .entry-hero-photo img,.china-entry-page .entry-proof-photo img{object-fit:contain!important;object-position:center!important;background:#e7e6e2}
+
+/* Restore natural responsive page lengths; the legacy desktop A4 aspect
+   ratio must not apply to the China market-entry editorial page. */
+@media(min-width:901px){
+main.china-entry-page{width:100%!important;max-width:none!important}
+main.china-entry-page>section{aspect-ratio:auto!important;height:auto!important;min-height:0!important;display:block!important}
+main.china-entry-page>section.entry-section{padding:clamp(75px,8vw,106px) 0!important}
+}
+.china-entry-page .entry-hero{background:#f1f3f0}
+.china-entry-page .entry-hero-photo img{background:#e4e9e7;padding:16px;max-height:560px;object-fit:contain!important}
+.china-entry-page .entry-proof-photo img{background:#e9ece9;padding:16px;object-fit:contain!important}
+.china-entry-page .entry-routes .entry-route-grid{gap:16px}
+.china-entry-page .entry-route{min-height:260px}
+.china-entry-page .entry-section-heading{max-width:850px}
