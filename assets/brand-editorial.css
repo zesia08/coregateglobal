@@ -194,3 +194,13 @@ html[lang=zh-CN] .btl-main .lang-zh{display:inline!important}
 .btl--network .btl-net-diagram{grid-template-columns:1fr;gap:7px;padding:19px}
 .btl--network .btl-net-diagram>span{text-align:center;transform:rotate(90deg)}
 }
+
+/* Critical: override the old A4-slide homepage system on editorial pages.
+   The original system forced every desktop section to aspect-ratio 297/210,
+   producing giant empty panels and crushed descriptions in the screenshots. */
+@media(min-width:901px){
+ .btl-main{width:100%!important;max-width:none!important}
+ .btl-main>section{aspect-ratio:auto!important;min-height:0!important;height:auto!important;display:block!important}
+ .btl-main>section.btl-section{padding:clamp(75px,8vw,130px) 0!important}
+ .btl-main>section.btl-contact{padding:85px 0!important}
+}
