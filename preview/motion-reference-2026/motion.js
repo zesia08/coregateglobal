@@ -54,7 +54,19 @@ const hero='<section class="hero-road"><img class="skyline" src="'+skyline+'" al
 '<span class="curve-label four">'+step('04','채널·운영','CHANNEL SETUP')+'</span>'+
 '<span class="scroll-cue">SCROLL TO EXPLORE</span></section>';
 const cities='<section class="city-section"><div class="bigcontainer"><div class="fade-rise"><span class="smallcap">COREGATE NETWORK</span><h2>한국에서 중국까지,<br>각 도시의 역할을 연결합니다.</h2><p class="desc">제품·브랜드 기획, 중국 유통, 바이어 발굴과 현지 콘텐츠 운영은 서로 다른 역할이 필요합니다.</p></div><div class="city-circles">'+cityList.map(c=>'<button class="city" type="button" data-city="'+c[0]+'">'+photo(c[2],c[0])+'<strong>'+c[0]+'</strong><span>'+c[1]+'</span></button>').join('')+'</div><p class="city-note">중국 사업은 제품 준비 수준과 각 지역의 역할을 확인하며 단계적으로 검토합니다.<br><em>프로젝트별 협력 조건은 개별적으로 협의합니다.</em></p></div></section>';
-const roadmap='<section class="roadmap bigcontainer"><div class="fade-rise"><span class="smallcap">KOREA × CHINA STRATEGY</span><h2>사업에 맞는<br><span class="inline-highlight">진출 동선부터 설계합니다.</span></h2><p>시장 분석부터 첫 테스트, 제품 링크, 콘텐츠와 판매 운영까지. 필요한 업무를 구분해 준비합니다.</p>'+btn("시장 진출 상담","service/market")+'</div><div class="road-art fade-rise"><strong>K-BEAUTY<br>ROAD TO<br>CHINA</strong><svg viewBox="0 0 640 480"><path d="M125 140 C 300 25, 480 55, 475 170 S 150 290 240 390 S 490 375 550 425" fill="none" stroke="#9cdbe6" stroke-width="44" stroke-linecap="round"></path><path d="M125 140 C 300 25, 480 55, 475 170 S 150 290 240 390 S 490 375 550 425" fill="none" stroke="white" stroke-width="2" stroke-dasharray="7 10"></path><g fill="#76bdc8" stroke="#fff" stroke-width="6"><circle cx="130" cy="136" r="18"/><circle cx="474" cy="167" r="18"/><circle cx="225" cy="319" r="18"/><circle cx="548" cy="420" r="18"/></g></svg><span class="road-point a">01 / 브랜드 진단</span><span class="road-point b">02 / 시장 검토</span><span class="road-point c">03 / 콘텐츠 실행</span></div></section>';
+const roadmap='<section class="roadmap bigcontainer"><div class="fade-rise"><span class="smallcap">KOREA × CHINA STRATEGY</span><h2>사업에 맞는<br><span class="inline-highlight">진출 동선부터 설계합니다.</span></h2><p>시장 분석부터 첫 테스트, 제품 링크, 콘텐츠와 판매 운영까지. 필요한 업무를 구분해 준비합니다.</p>'+btn("시장 진출 상담","service/market")+'</div>'+
+'<div class="road-art fade-rise" aria-label="K-BRAND ROAD TO CHINA, 브랜드 진단부터 현지 채널 운영까지 네 단계">'+
+'<div class="brand-art-head"><span class="brand-art-kicker">COREGATE / CROSS-BORDER STRATEGY</span><span class="brand-art-mark" aria-hidden="true"><i></i><b></b></span></div>'+
+'<strong class="brand-art-title">K-BRAND<span>ROAD TO CHINA</span></strong>'+
+'<p class="brand-art-sub">브랜드의 가능성을 중국 시장의 실행 전략으로 연결합니다.</p>'+
+'<div class="brand-art-route" aria-hidden="true"><span>KOREA</span><i></i><span>CHINA</span></div>'+
+'<div class="brand-art-steps" role="list">'+[
+['01','브랜드 진단','BRAND REVIEW'],
+['02','시장 검토','MARKET INSIGHT'],
+['03','진입 전략','ENTRY DESIGN'],
+['04','채널 운영','LOCAL EXECUTION']
+].map(s=>'<div class="brand-stage" role="listitem"><span class="brand-stage-dot">'+s[0]+'</span><strong>'+s[1]+'</strong><small>'+s[2]+'</small></div>').join('')+'</div>'+
+'<div class="brand-art-foot">MARKET INTELLIGENCE <span>•</span> DISTRIBUTION <span>•</span> COMMERCE</div></div></section>';
 const panels='<div class="stack">'+pullPanel(0,"ONE STOP / MARKET ENTRY","중국 시장 진출 준비,<br>단계별로 함께 검토합니다.","제품 특징과 중국 판매 관련 요건을 확인하고 협의 가능한 바이어와 채널부터 검토합니다.",phoneStack())+
 pullPanel(1,"SHOP IN SHOP / DISTRIBUTION","중국 판매 채널은<br>상품에 따라 다릅니다.","현지 유통, 체험형 매장, 온라인 판매에 필요한 거래 조건과 운영 구조를 협의합니다.",'<img class="standalone" src="'+BASE+a.shop+'" alt="상하이 매장 기획 시안">')+
 pullPanel(2,"CONTENT / LIVE COMMERCE","콘텐츠가 판매로 연결되도록<br>방송 전후 운영까지.","라이브커머스 진행·상품 소개와 주문·정산까지 협의해야 하는 업무를 구분합니다.",phoneStack("live"))+'</div>';
