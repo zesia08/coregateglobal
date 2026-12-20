@@ -115,8 +115,21 @@ const actualInstitutionNames={"12":"주상하이 대한민국 총영사관","13"
 const actualBrandPartnerLogos=[{"id":"02","name":"10.png","dark":false,"source":"event"},{"id":"10","name":"24.png","dark":false,"source":"event"},{"id":"11","name":"25.png","dark":false,"source":"event"},{"id":"14","name":"34.png","dark":false,"source":"event"},{"id":"19","name":"8.png","dark":false,"source":"event"},{"id":"21","name":"COQ DE DOSAN_심볼_흰색_투명.png","dark":true,"source":"event"},{"id":"22","name":"FIXUP_로고_투명.png","dark":false,"source":"event"},{"id":"23","name":"G-beauty_로고_가로_투명.png","dark":false,"source":"event"},{"id":"24","name":"KakaoTalk_20261111_050601335.png","dark":true,"source":"event"},{"id":"25","name":"KIMChi.png","dark":false,"source":"event"},{"id":"27","name":"MARINAVI.png","dark":false,"source":"event"},{"id":"28","name":"TONEs_CLINIC뺀_투명.png","dark":false,"source":"event"},{"id":"29","name":"黑色.png","dark":false,"source":"event"},{"id":"117","name":"JMsolution","dark":false,"source":"company"},{"id":"118","name":"KUNDAL","dark":false,"source":"company"},{"id":"119","name":"V&A BEAUTY","dark":false,"source":"company"},{"id":"121","name":"J MEDICAL Inter","dark":false,"source":"company"},{"id":"122","name":"KBIOS","dark":false,"source":"company"},{"id":"123","name":"Biostar Nature Cell","dark":false,"source":"company"},{"id":"124","name":"HELIOD","dark":false,"source":"company"},{"id":"125","name":"miel","dark":false,"source":"company"},{"id":"126","name":"OSSION","dark":false,"source":"company"},{"id":"127","name":"Sansim","dark":false,"source":"company"},{"id":"128","name":"Coreana","dark":false,"source":"company"},{"id":"131","name":"AHC","dark":false,"source":"company"},{"id":"132","name":"MEDIHEAL","dark":false,"source":"company"},{"id":"133","name":"APRILSKIN","dark":false,"source":"company"},{"id":"134","name":"SK-II","dark":false,"source":"company"},{"id":"135","name":"THE WHOO","dark":false,"source":"company"},{"id":"136","name":"Sulwhasoo","dark":false,"source":"company"}];
 const actualGovernmentLogos=[{"id":"06","name":"재외동포청","dark":false,"source":"event"},{"id":"08","name":"충청남도","dark":false,"source":"event"},{"id":"09","name":"대구광역시","dark":false,"source":"event"},{"id":"12","name":"주상하이 대한민국 총영사관","dark":false,"source":"event"},{"id":"15","name":"주상하이 한국문화원","dark":false,"source":"event"},{"id":"17","name":"한국보건산업진흥원","dark":false,"source":"event"},{"id":"18","name":"한국농수산식품유통공사(aT)","dark":false,"source":"event"},{"id":"20","name":"경상남도","dark":false,"source":"event"},{"id":"129","name":"KOTRA","dark":false,"source":"company"},{"id":"130","name":"중소벤처기업진흥공단(KOSME)","dark":false,"source":"company"}];
 const actualAssociationLogos=[{"id":"01","name":"상하이한국상회(한국인회)","dark":false,"source":"event"},{"id":"03","name":"한국무역협회(KITA) 상하이","dark":false,"source":"event"},{"id":"04","name":"상해화동한인여성경제인회","dark":false,"source":"event"},{"id":"07","name":"상해 화동 한국 IT 기업협의회","dark":false,"source":"event"},{"id":"13","name":"KSAS (기관명 확인 필요)","dark":false,"source":"event"},{"id":"16","name":"상해한국학교","dark":false,"source":"event"}];
+/* Selected low-contrast company logos are purposefully shown as clean
+ * black type on white, per website owner request (not as official CI). */
+const cleanBlackWordmarks={
+"119":"V&A BEAUTY",
+"121":"J MEDICAL Inter",
+"126":"OSSION",
+"127":"Sansim",
+"128":"Coreana",
+"132":"MEDIHEAL"
+};
 function actualPartnerLogoCard(item){
  const label=actualInstitutionNames[item.id] || item.name.replace(/\\.png$/i,"").replace(/_/g," ");
+ const clean=item.source==="company" ? cleanBlackWordmarks[item.id] : null;
+ if(clean)return '<div class="verified-logo-card verified-black-wordmark-card" role="listitem" aria-label="'+clean+'">'+
+ '<span class="verified-black-wordmark verified-black-'+item.id+'" role="img" aria-label="'+clean+'">'+clean+'</span></div>';
  return '<div class="verified-logo-card'+(item.dark?' verified-logo-dark':'')+'" role="listitem" aria-label="'+label+'">'+
  '<span class="verified-logo-visual real-logo-'+item.source+'-'+item.id+'" role="img" aria-label="'+label+' 로고"></span></div>';
 }

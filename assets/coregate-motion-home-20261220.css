@@ -647,3 +647,36 @@ background:transparent;border:0;border-radius:50%;cursor:pointer;
  .identity .brand-symbol{width:52px;height:37px;flex-basis:52px}
  .identity .brand-symbol img{height:37px}
 }
+
+/* Six selected company marks: clean white field and black typography. */
+.verified-logo-card.verified-black-wordmark-card{
+ background:#fff!important;
+ border-color:#e1e7e9!important;
+ box-shadow:0 2px 8px rgba(21,60,74,.025);
+}
+.verified-black-wordmark{
+ display:flex;align-items:center;justify-content:center;
+ width:100%;height:100%;color:#111!important;
+ font-family:Arial,"Helvetica Neue","Malgun Gothic",sans-serif;
+ font-size:clamp(15px,1.6vw,24px);
+ font-weight:650;letter-spacing:-.025em;
+ text-align:center;line-height:1.15;white-space:nowrap;
+ -webkit-font-smoothing:antialiased;
+}
+.verified-black-119{font-family:Georgia,"Times New Roman",serif;font-size:clamp(17px,2vw,28px);letter-spacing:.012em;font-weight:600}
+.verified-black-121{font-size:clamp(13px,1.48vw,21px);letter-spacing:-.035em}
+.verified-black-126{font-size:clamp(19px,1.95vw,28px);font-weight:500;letter-spacing:.012em}
+.verified-black-127{font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,1.95vw,27px);font-weight:500}
+.verified-black-128{font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,1.95vw,27px);font-weight:500}
+.verified-black-132{font-size:clamp(18px,1.93vw,27px);font-weight:750;letter-spacing:.025em}
+.verified-logo-preview .verified-black-wordmark{font-size:clamp(7px,.7vw,10px)}
+@media(max-width:720px){
+ .verified-black-wordmark{font-size:clamp(13px,2.5vw,20px)}
+ .verified-black-121{font-size:clamp(11px,2.1vw,17px)}
+ .verified-black-119,.verified-black-126,.verified-black-127,.verified-black-128,.verified-black-132{font-size:clamp(14px,2.7vw,21px)}
+}
+@media(max-width:510px){
+ .verified-black-wordmark{font-size:clamp(13px,3.7vw,18px)}
+ .verified-black-121{font-size:clamp(10px,3.15vw,15px)}
+ .verified-black-119,.verified-black-126,.verified-black-127,.verified-black-128,.verified-black-132{font-size:clamp(14px,4vw,20px)}
+}
