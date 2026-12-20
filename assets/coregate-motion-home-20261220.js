@@ -134,7 +134,7 @@ function partnersReferenceDetail(){
  '<h3 class="verified-subheading second">협회 · 교육기관 · 유관단체</h3>'+
  '<div class="verified-logo-grid" role="list">'+actualAssociationLogos.map(actualPartnerLogoCard).join("")+'</div>'+
  '</div></section>'+
- '<footer class="bigcontainer verified-partners-foot"><p>제공된 행사 포토존과 회사소개서에 수록된 로고를 분류한 자료입니다. 로고 표시는 현재의 공식 제휴·후원 또는 기관 승인 사실을 의미하지 않습니다.</p>'+
+ '<footer class="bigcontainer verified-partners-foot">'+
  '<a href="#/reference" class="back">← 목록으로 돌아가기</a></footer></main>';
 }
 
