@@ -110,6 +110,9 @@ function partnerLogo(key,compact){
 const aria='role="img" aria-label="'+(partnerRecords.find(p=>p.key===key)?.name||"협력업체")+' 이름"';
 if(key==="fixup")return '<span class="partner-logo-real fixup"><img src="https://cdn.litt.ly/images/iyLPoQAJfnHUUYDVjwplIIxxOs510H6t?m=inside&s=1200x630" loading="lazy" alt="FIXUP 기업 공식 채널의 로고 이미지" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b>FIXUP</b></span>';
 if(key==="school")return '<span class="partner-logo-real school"><img src="https://cdn.imweb.me/upload/S20190828e4c12db7eeef0/96f797cc972f4.png" loading="lazy" alt="KPOP ART SCHOOL 홈페이지 로고" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b>KPOP ART SCHOOL</b></span>';
+if(key==="marinavi")return '<span class="partner-logo-real marinavi"><img src="https://cdn.imweb.me/thumbnail/20240507/e1826fa968325.png" loading="lazy" alt="MARINAVI 공식 브랜드 로고" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b>MARINAVI</b></span>';
+if(key==="inbody")return '<span class="partner-logo-real inbody"><img src="https://storage.unitedwebnetwork.com/files/1357/InBody_401946.png" loading="lazy" alt="InBody 로고" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b>InBody</b></span>';
+if(key==="banilaco")return '<span class="partner-logo-real banilaco"><img src="https://shopcosy.com.au/cdn/shop/collections/332756462_1202809067013233_2835836583056980508_n.jpg?v=1719329083" loading="lazy" alt="BANILA CO 로고" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b>BANILA CO</b></span>';
 const logo={
 badboss:'<svg viewBox="0 0 450 136" '+aria+'><text x="225" y="77" fill="#1b2331" font-family="Impact,Arial Black,sans-serif" text-anchor="middle" font-size="68" font-weight="900" letter-spacing="0">BAD BOSS</text><text x="225" y="113" fill="#5a6170" font-family="Arial,sans-serif" font-size="19" letter-spacing="16" text-anchor="middle" font-weight="700">COMPANY</text></svg>',
 marinavi:'<svg viewBox="0 0 450 136" '+aria+'><path d="M26 72 Q47 53 68 68 T109 62 M26 86 Q47 67 68 82 T109 76" stroke="#2a7585" stroke-width="6" stroke-linecap="round" fill="none"/><text x="128" y="85" fill="#243f53" font-size="45" font-family="Arial,sans-serif" letter-spacing="3" font-weight="500">MARINAVI</text></svg>',
@@ -130,7 +133,7 @@ return '<div class="partners-page bigcontainer"><a href="#/reference" class="sma
 '<div class="partners-showcase">'+partnerRecords.map(partnerCard).join('')+'</div>'+
 '<div class="partners-bottom"><div><span class="smallcap">COLLABORATION STRUCTURE</span><h2>역할별 협업을 통해<br>현장을 운영합니다.</h2></div><p>행사 기획·심사, 중국 현장 실행, 참가자 교육 및 브랜드 체험은 서로 다른 업무입니다. 프로젝트별 참여 범위는 실제 협의 내용에 따라 구분합니다. 학교와 브랜드의 CI는 각 권리자에게 귀속됩니다.</p></div>'+
 '<div class="partners-event-link"><div><span>RELATED PROJECT</span><h3>K-POP NEXT STAGE · SHANGHAI</h3><p>행사 하이라이트 영상과 실제 현장 사진 30장을 확인해 보세요.</p></div><a href="#/reference/shanghai-event">행사 현장 보기 ↗</a></div>'+
-'<p class="partners-legal">이미지로 확인 가능한 공식 로고는 해당 공식 채널의 원본을 사용했습니다. 공식 로고 파일 확보가 필요한 회사는 선명한 문자형 워드마크로 표시했으며, 별도 CI 원본이 확인되면 교체할 수 있습니다. 로고 노출이 상시 제휴 또는 공식 인증을 의미하지는 않습니다.</p>'+
+'<p class="partners-legal">공개된 브랜드 로고 이미지가 확인되는 업체는 원본 이미지로 표시하고, 공식 CI를 확인하지 못한 회사는 문자형 워드마크로 표시했습니다. 로고의 사용 권한과 최신 CI 파일은 각 권리자 확인이 필요합니다. 로고 노출이 상시 제휴 또는 공식 인증을 의미하지는 않습니다.</p>'+
 '<a href="#/reference" class="back">← 목록으로 돌아가기</a></div>';
 }
 function creatorReferenceDetail(){
