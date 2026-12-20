@@ -167,3 +167,30 @@
 @media(max-width:540px){
   .hero-road .skyline{height:55%;object-position:center 33%}
 }
+
+/* 2026-12-20 ORIGINAL GENERATED IMAGE, not the documentary photograph.
+   Use full-size 1672x941 AI artwork: no low-res SVG, opacity fade or blur. */
+.hero-road .skyline{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  bottom:auto;
+  object-fit:cover;
+  object-position:center 57%;
+  opacity:1;
+  mask-image:none;
+  -webkit-mask-image:none;
+  filter:none;
+  image-rendering:auto;
+  transform:none;
+}
+.hero-road::before{
+  background:linear-gradient(180deg,rgba(209,245,252,.18) 0%,rgba(209,245,252,.05) 37%,transparent 62%);
+}
+@media(max-width:800px){
+  .hero-road .skyline{height:100%;object-position:center 59%}
+}
+@media(max-width:540px){
+  .hero-road .skyline{height:100%;object-position:48% 59%}
+}
