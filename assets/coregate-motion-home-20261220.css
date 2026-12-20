@@ -333,3 +333,16 @@ background:transparent;border:0;border-radius:50%;cursor:pointer;
 .map-panel figure img{filter:saturate(1.08) contrast(1.05) brightness(.97)}
 .map-panel figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(89,171,194,.12),transparent 55%,rgba(15,73,93,.10));mix-blend-mode:screen}
 @media(max-width:540px){.team-geo-shell{border-radius:12px}.team-map-heading{padding:12px 15px;gap:8px}.team-map-heading span{font-size:9px;letter-spacing:.07em}.team-map-mode{font-size:9px;padding:8px 11px;min-height:34px}.team-map-footer{padding:14px 16px}.team-map-footer span:first-child{font-size:9px;letter-spacing:.03em}}
+
+/* Natural-atlas grade: land is muted sage and warm stone; ocean is desaturated slate blue. */
+.team-geo-shell{background:#e1e8e2;border:1px solid #cbd7d3;box-shadow:0 20px 45px rgba(34,65,67,.11)}
+.team-map-heading{background:linear-gradient(105deg,#243f4c 0%,#325364 58%,#416879 100%);border-bottom:1px solid #58727c}
+.team-map-heading span{color:#f5f8f5}
+.team-map-mode{background:rgba(255,255,255,.08);border-color:rgba(231,239,235,.52)}
+.team-map-footer{background:linear-gradient(110deg,#f5f5ef 0%,#e8eee8 100%);border-top:1px solid #d8e1d9}
+.team-map-footer span:first-child{color:#43615d}
+.team-map-footer span:last-child{color:#6b807c}
+.team-geo-map,.team-geo-map.leaflet-container{background-color:#789ba8;background-image:url("/assets/coregate-east-asia-network-map.svg")}
+.team-geo-vector{filter:none}
+.team-geo-map.is-street-map .leaflet-tile-pane{filter:saturate(.82) contrast(1.01) sepia(.035)}
+.team-static-hotspot.selected{box-shadow:0 0 0 2px rgba(172,124,66,.80) inset,0 0 0 5px rgba(255,255,246,.16)}
