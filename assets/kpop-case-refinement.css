@@ -1,0 +1,26 @@
+/* K-POP NEXT STAGE image-driven case refinement. Removes A4 forced
+   full-viewport panels responsible for excessive whitespace in case screenshot. */
+@media(min-width:901px){
+body[data-page="case"] main{width:100%;max-width:none}
+body[data-page="case"] main>section{aspect-ratio:auto!important;min-height:0!important;height:auto!important;position:relative}
+body[data-page="case"] main>section.section-padding{display:block!important;padding:clamp(64px,7vw,105px) 0!important;min-height:0!important}
+body[data-page="case"] .case-hero{height:clamp(510px,52vw,710px)!important;min-height:0!important}
+body[data-page="case"] .case-hero>img{position:absolute;inset:0}
+body[data-page="case"] .case-overview{padding:90px 0!important}
+body[data-page="case"] .case-overview .intro-grid{align-items:start}
+body[data-page="case"] .case-photo-band{height:auto!important;min-height:0!important;aspect-ratio:16/7!important}
+body[data-page="case"] .case-photo-band>img{position:absolute;inset:0}
+}
+body[data-page="case"] .case-overview{background:#f7f5f0}
+body[data-page="case"] .case-overview .intro-grid{max-width:1240px;margin:auto;gap:clamp(35px,5vw,78px)}
+body[data-page="case"] .case-overview .case-fact-list{margin-top:27px}
+body[data-page="case"] .case-overview .case-fact-list>div{padding:11px 0}
+body[data-page="case"] .case-photo-band{background:#16161a}
+body[data-page="case"] .case-photo-band>img{object-fit:contain!important;object-position:center!important}
+body[data-page="case"] .case-mosaic img,body[data-page="case"] .event-gallery-grid img{object-fit:contain!important;background:#211e24!important}
+body[data-page="case"] .event-gallery-grid .gallery-card{background:#211e24}
+body[data-page="case"] .case-hero>img{object-fit:contain!important;object-position:center!important;background:#15151a!important}
+body[data-page="case"] .case-event-gallery.section-padding,body[data-page="case"] .case-summary.section-padding{padding:80px 0!important}
+body[data-page="case"] .case-summary{background:#fffef9}
+body[data-page="case"] .gallery-card::after{background:linear-gradient(0deg,#000a 0%,transparent 43%)}
+@media(max-width:900px){body[data-page="case"] .case-overview{padding:65px 0!important}body[data-page="case"] .case-photo-band{height:350px}body[data-page="case"] .case-event-gallery.section-padding{padding:50px 0!important}}
