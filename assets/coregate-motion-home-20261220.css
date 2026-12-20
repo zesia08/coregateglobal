@@ -247,3 +247,41 @@
 .map-buttons{flex-wrap:wrap}
 @media(max-width:800px){.city-modal{padding:28px 25px;max-height:90svh}.city-modal-services{padding:17px 19px}}
 @media(max-width:540px){.city-section .city-circles{gap:13px}.city-modal h3{font-size:16px}.city-modal-services li{font-size:12px}.city-modal-actions{display:grid;grid-template-columns:1fr}.city-modal-actions a{width:100%}}
+
+/* Real Korea–China geographic map: Leaflet + OSM, Natural Earth offline base. */
+.map-and-info{align-items:start;grid-template-columns:minmax(0,1fr) minmax(320px,380px);gap:25px;padding:20px 0}
+.team-geo-shell{min-width:0;border:1px solid #e2eded;box-shadow:0 12px 38px rgba(27,70,83,.055);background:#f4f9fa;overflow:hidden}
+.team-map-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 21px;background:#fff;border-bottom:1px solid #e6eef0;color:#3a7e8c}
+.team-map-heading span{font-size:10px;letter-spacing:.14em;font-weight:850}
+.team-map-heading strong{font-size:10px;color:#77959e;letter-spacing:.15em;font-weight:750}
+.team-geo-map,.team-geo-map.leaflet-container{
+  display:block;width:100%;height:520px;
+  background-color:#e9f3f5;
+  background-image:url("/assets/coregate-east-asia-network-map.svg");
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-size:cover;
+  font-family:"Noto Sans KR","Malgun Gothic",sans-serif;
+}
+.team-geo-loading{position:absolute;z-index:1;left:50%;bottom:22px;transform:translateX(-50%);background:#ffffffdf;box-shadow:0 5px 19px rgba(10,58,76,.08);padding:9px 14px;white-space:nowrap;font-size:11px;color:#386d7b}
+.team-map-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px 15px;background:#fff;border-top:1px solid #e1e9eb;font-size:10px;line-height:1.7;color:#778c92}
+.team-map-footer span:first-child{font-weight:750;color:#397d89;letter-spacing:.01em}
+.team-map-status{font-size:10px;line-height:1.65;color:#647d84;margin:0;padding:8px 20px;background:#fff;border-top:1px solid #e1e9eb}
+.team-map-status[hidden]{display:none}
+.team-geo-fallback{position:absolute;left:16px;right:16px;bottom:24px;margin:0 auto;max-width:460px;background:rgba(255,255,255,.95);box-shadow:0 8px 30px rgba(27,70,83,.12);padding:14px 16px;text-align:center;color:#3d6977;font-size:12px;line-height:1.8}
+.team-geo-fallback a{text-decoration:underline;color:#226a7b}
+.team-geo-pin{display:flex!important;align-items:center;justify-content:center;width:24px!important;height:24px!important;transform:translate(-1px,-1px)}
+.team-geo-pin:before{content:"";position:absolute;inset:0;border:2px solid #fff;border-radius:50%;background:#368d9f;box-shadow:0 3px 14px rgba(14,63,80,.35)}
+.team-geo-pin .team-geo-pin-dot{display:block;position:relative;z-index:1;width:7px;height:7px;background:#fff;border-radius:50%}
+.team-geo-pin.selected:before{background:#c19c60;box-shadow:0 0 0 5px rgba(193,156,96,.2),0 3px 13px rgba(25,63,72,.35)}
+.team-geo-pin.selected .team-geo-pin-dot{background:#fff}
+.team-geo-tooltip{padding:5px 8px;border-radius:4px;border:1px solid #dce8eb;box-shadow:0 4px 14px rgba(24,66,77,.13);color:#275566;font-size:10px;font-weight:850;letter-spacing:.07em;line-height:1.35}
+.team-geo-tooltip:before{border-top-color:#fff}
+.team-geo-map .leaflet-control-zoom{border:0!important;box-shadow:0 4px 15px rgba(28,64,70,.16)}
+.team-geo-map .leaflet-control-zoom a{width:31px;height:31px;line-height:30px;color:#315c6a}
+.team-geo-map .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.9);padding:3px 5px}
+.team-geo-map .leaflet-control-attribution a{color:#236d82;text-decoration:underline}
+.team-geo-map .leaflet-container{background:transparent}
+@media(max-width:1100px){.map-and-info{grid-template-columns:minmax(0,1fr) minmax(280px,330px);gap:18px}.team-geo-map,.team-geo-map.leaflet-container{height:485px}}
+@media(max-width:800px){.map-and-info{grid-template-columns:1fr}.team-geo-map,.team-geo-map.leaflet-container{height:430px}.team-map-heading{padding:14px 17px}.team-map-footer{padding:12px 16px}.team-geo-shell{width:100%}}
+@media(max-width:540px){.team-geo-map,.team-geo-map.leaflet-container{height:360px}.team-map-heading strong{font-size:9px;letter-spacing:.05em}.team-map-heading span{font-size:9px}.team-map-footer{font-size:9px}.team-geo-tooltip{font-size:8px;padding:4px 5px}}
