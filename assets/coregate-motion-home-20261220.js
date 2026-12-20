@@ -90,7 +90,13 @@ const benefits='<section class="offer-section"><div class="bigcontainer"><div cl
 const platform='<section class="platforms bigcontainer"><div class="platforms-grid"><div class="fade-rise"><div class="brandlogos">'+["DOUYIN","XIAOHONGSHU","TIKTOK","K-COMMERCE","K-POP","MCN","B2B","BRAND","LIVE","EDUCATION","SHANGHAI","GLOBAL","STORE","SOCIAL","CREATOR","EXPORT"].map(t=>'<span>'+t+'</span>').join('')+'</div></div><div class="fade-rise"><span class="smallcap">BRAND · CONTENT · COMMERCE</span><h2>브랜드, 크리에이터, 유통과<br>현지 운영을 연결합니다.</h2><p>제품을 알리는 콘텐츠와 실제 판매 업무가 함께 진행되도록 검토합니다. 모든 채널이 동일하게 가능한 것은 아닙니다.</p>'+btn("수행 프로젝트 보기","reference")+'</div></div></section>';
 return hero+cities+roadmap+panels+benefits+platform+'<section class="section-pad bigcontainer"><div class="platforms-grid"><div class="fade-rise"><img src="'+BASE+a.education+'" alt="실무 교육 강의 현장" style="width:100%;height:490px;object-fit:contain"></div><div class="fade-rise"><span class="smallcap">PRACTICAL TRAINING</span><h2 class="h2" style="margin:18px 0">도우인·숏폼 실무를<br>실제로 연습하는 교육</h2><p class="copy">교육 대상과 시간에 맞춰 강의, 제작 실습, 피드백을 구성합니다.</p>'+btn("교육 안내","service/education")+'</div></div></section><section class="bigcontainer" style="padding:30px 0 100px"><h2 class="h2 fade-rise" style="margin-bottom:40px">현장에서 진행한 프로젝트</h2><div class="ref-grid">'+references.slice(0,3).map(r=>refCard(r)).join('')+'</div></section>';
 }
-function refCard(r){if(r.key==="partners")return '<button class="ref-tile partners-ref-tile" type="button" data-ref="partners"><figure class="exact-logos-preview"><div class="exact-logo-preview-grid">'+originalPhotozoneLogos.slice(0,12).map(l=>exactLogoTile(l,"event")).join("")+'</div></figure><h3>'+r.title+'</h3><p>'+r.small+'</p></button>';return '<button class="ref-tile" type="button" data-ref="'+r.key+'"><figure>'+photo(r.img,r.alt,r.key==="beauty"?"contain":"")+'</figure><h3>'+r.title+'</h3><p>'+r.small+'</p></button>'}
+function refCard(r){
+ if(r.key==="partners")return '<button class="ref-tile partners-ref-tile" type="button" data-ref="partners">'+
+ '<figure class="verified-logo-preview"><div class="verified-logo-preview-grid">'+
+ actualEventLogos.slice(0,12).map(l=>actualPartnerLogoCard(l,"event")).join("")+'</div></figure>'+
+ '<h3>'+r.title+'</h3><p>'+r.small+'</p></button>';
+ return '<button class="ref-tile" type="button" data-ref="'+r.key+'"><figure>'+photo(r.img,r.alt,r.key==="beauty"?"contain":"")+'</figure><h3>'+r.title+'</h3><p>'+r.small+'</p></button>';
+}
 function reference(){return '<div class="reference-hero bigcontainer"><h1>REFERENCE</h1><p class="ref-sub">코어게이트글로벌이 진행하거나 준비 중인 프로젝트 기록입니다.</p><div class="filterbar"><button type="button" class="sel" data-filter="all">ALL</button><button type="button" data-filter="culture">CULTURE</button><button type="button" data-filter="trade">DISTRIBUTION</button><button type="button" data-filter="creator">CREATOR</button><button type="button" data-filter="education">EDUCATION</button><button type="button" data-filter="beauty">BEAUTY</button><button type="button" data-filter="partner">PARTNERS</button></div></div><div class="bigcontainer" style="padding-bottom:120px"><div class="ref-grid" id="referenceGrid">'+references.map(refCard).join('')+'</div></div>'}
 function referenceDetail(key){if(key==="shanghai-event")return eventReferenceDetail();if(key==="creator")return creatorReferenceDetail();if(key==="partners")return partnersReferenceDetail();const r=references.find(x=>x.key===key);if(!r)return reference();return '<div class="ref-detail bigcontainer"><a href="#/reference" class="smallcap dark">← REFERENCE</a><p class="smallcap" style="margin-top:65px">'+r.small+'</p><h2 style="font-size:clamp(28px,3.7vw,56px);margin-top:17px">'+r.title+'</h2><p style="color:#65757b;max-width:730px;margin:20px 0 55px">'+r.body+'</p><div class="grid"><div>'+photo(r.img,r.alt,r.key==="beauty"?"contain":"")+'</div><div>'+photo(r.second,r.title+" 관련 이미지","contain")+'</div></div><p class="copy" style="margin-top:30px">실제 수행 범위와 확정 여부를 구분하여 표시합니다.</p><a class="back" href="#/reference">← 목록으로 돌아가기</a></div>'}
 
@@ -99,23 +105,28 @@ function referenceDetail(key){if(key==="shanghai-event")return eventReferenceDet
    Official logo image is used where a recognizable official source is available.
    Other marks are crisp typographic nameplates, not redrawn trademark artwork. */
 /* Exact brand artwork from uploaded K-POP photozone and company introduction PDF. */
-const originalPhotozoneLogos=[{"id":"01","name":"BAD BOSS COMPANY"},{"id":"02","name":"COREGATE GLOBAL"},{"id":"03","name":"FIXUP"},{"id":"04","name":"KQMC"},{"id":"05","name":"KOREA ARTS SCHOOL"},{"id":"06","name":"SHANGHAI KOREAN ASSOCIATION"},{"id":"07","name":"K-Bridge Center"},{"id":"08","name":"Future Culture Lab"},{"id":"09","name":"MARINAVI"},{"id":"10","name":"INBODY"},{"id":"11","name":"LUMINA BEAUTY"},{"id":"12","name":"PUREGLOW"},{"id":"13","name":"VELVET TONE"},{"id":"14","name":"SEOUL SNACKS"},{"id":"15","name":"K-FOOD WAVE"},{"id":"16","name":"RICE UP"},{"id":"17","name":"SPICY BOX"},{"id":"18","name":"HANYU MEDIA"},{"id":"19","name":"WAVEON"},{"id":"20","name":"BLUEPIX STUDIO"},{"id":"21","name":"STARFIT"},{"id":"22","name":"GLOWBANK"},{"id":"23","name":"MIRA CLINIC"},{"id":"24","name":"AURORA SKIN"},{"id":"25","name":"NOVA STAGE"},{"id":"26","name":"SOUNDMINT"},{"id":"27","name":"IDOL LAB"},{"id":"28","name":"CLOUD NINE CLINIC"},{"id":"29","name":"BEATPIX"},{"id":"30","name":"YOUNG WAVE"},{"id":"31","name":"SEOUL MODE"},{"id":"32","name":"LIVON"},{"id":"33","name":"TRENDORA"}];
-const originalCompanyLogos=[{"id":"117","name":"JMsolution"},{"id":"118","name":"KUNDAL"},{"id":"119","name":"V&A BEAUTY"},{"id":"121","name":"J MEDICAL Inter"},{"id":"122","name":"KBIOS"},{"id":"123","name":"Biostar Nature Cell"},{"id":"124","name":"HELIOD"},{"id":"125","name":"miel"},{"id":"126","name":"OSSION"},{"id":"127","name":"Sansim"},{"id":"128","name":"Coreana"},{"id":"129","name":"KOTRA 무역투자24"},{"id":"130","name":"KOSME"},{"id":"131","name":"AHC"},{"id":"132","name":"MEDIHEAL"},{"id":"133","name":"APRILSKIN"},{"id":"134","name":"SK-II"},{"id":"135","name":"THE WHOO"},{"id":"136","name":"Sulwhasoo"}];
-function exactLogoTile(logo,source){
-return '<div class="exact-logo-tile" role="listitem" aria-label="'+logo.name+'"><span class="exact-logo-img real-logo-'+source+'-'+logo.id+'" role="img" aria-label="'+logo.name+' 로고"></span></div>';
+
+/* Source-verified, actual user ZIP and CoreGate intro PDF logo images.
+ * No generated or inferred logo graphics are used. */
+const actualEventLogos=[{"id":"01","name":"1.png","dark":false},{"id":"02","name":"10.png","dark":false},{"id":"03","name":"11.png","dark":false},{"id":"04","name":"17.png","dark":false},{"id":"05","name":"18.png","dark":false},{"id":"06","name":"2.png","dark":false},{"id":"07","name":"21.png","dark":false},{"id":"08","name":"22_1.png","dark":false},{"id":"09","name":"23.png","dark":false},{"id":"10","name":"24.png","dark":false},{"id":"11","name":"25.png","dark":false},{"id":"12","name":"3.png","dark":false},{"id":"13","name":"30.png","dark":false},{"id":"14","name":"34.png","dark":false},{"id":"15","name":"4.png","dark":false},{"id":"16","name":"5.png","dark":false},{"id":"17","name":"6.png","dark":false},{"id":"18","name":"7.png","dark":false},{"id":"19","name":"8.png","dark":false},{"id":"20","name":"9.png","dark":false},{"id":"21","name":"COQ DE DOSAN_심볼_흰색_투명.png","dark":true},{"id":"22","name":"FIXUP_로고_투명.png","dark":false},{"id":"23","name":"G-beauty_로고_가로_투명.png","dark":false},{"id":"24","name":"KakaoTalk_20261111_050601335.png","dark":true},{"id":"25","name":"KIMChi.png","dark":false},{"id":"26","name":"Kpop.png","dark":false},{"id":"27","name":"MARINAVI.png","dark":false},{"id":"28","name":"TONEs_CLINIC뺀_투명.png","dark":false},{"id":"29","name":"黑色.png","dark":false}];
+const actualCompanyLogos=[{"id":"117","name":"JMsolution","dark":false},{"id":"118","name":"KUNDAL","dark":false},{"id":"119","name":"V&A BEAUTY","dark":false},{"id":"121","name":"J MEDICAL Inter","dark":false},{"id":"122","name":"KBIOS","dark":false},{"id":"123","name":"Biostar Nature Cell","dark":false},{"id":"124","name":"HELIOD","dark":false},{"id":"125","name":"miel","dark":false},{"id":"126","name":"OSSION","dark":false},{"id":"127","name":"Sansim","dark":false},{"id":"128","name":"Coreana","dark":false},{"id":"129","name":"KOTRA 무역투자24","dark":false},{"id":"130","name":"KOSME","dark":false},{"id":"131","name":"AHC","dark":false},{"id":"132","name":"MEDIHEAL","dark":false},{"id":"133","name":"APRILSKIN","dark":false},{"id":"134","name":"SK-II","dark":false},{"id":"135","name":"THE WHOO","dark":false},{"id":"136","name":"Sulwhasoo","dark":false}];
+function actualPartnerLogoCard(item,origin){
+ const label=item.name.replace(/\.png$/i,"").replace(/_/g," ");
+ return '<div class="verified-logo-card'+(item.dark?' verified-logo-dark':'')+'" role="listitem" aria-label="'+label+'">'+
+ '<span class="verified-logo-visual real-logo-'+origin+'-'+item.id+'" role="img" aria-label="'+label+' 로고"></span></div>';
 }
 function partnersReferenceDetail(){
-return '<main class="exact-partners-page">'+
-'<header class="exact-partners-header bigcontainer">'+
-'<a href="#/reference" class="exact-partners-back">← REFERENCE</a>'+
-'<span>COREGATE GLOBAL / BRAND ARCHIVE</span><h1>협력업체 소개</h1></header>'+
-'<section class="exact-partners-zone exact-partners-event" aria-label="K-POP 포토존 실제 로고">'+
-'<div class="bigcontainer"><div class="exact-partners-kicker"><span>2026 K-POP NEXT STAGE · SHANGHAI</span><span>EVENT LOGOS</span></div>'+
-'<div class="exact-logo-grid" role="list">'+originalPhotozoneLogos.map(l=>exactLogoTile(l,"event")).join("")+'</div></div></section>'+
-'<section class="exact-partners-zone exact-partners-company" aria-label="기존 회사소개서 수록 로고">'+
-'<div class="bigcontainer"><div class="exact-partners-kicker"><span>COREGATE GLOBAL</span><span>COMPANY PROFILE LOGOS</span></div>'+
-'<div class="exact-logo-grid" role="list">'+originalCompanyLogos.map(l=>exactLogoTile(l,"company")).join("")+'</div></div></section>'+
-'<div class="exact-partners-bottom bigcontainer"><a href="#/reference" class="back">← 목록으로 돌아가기</a></div></main>';
+ return '<main class="verified-partners-page">'+
+ '<header class="bigcontainer verified-partners-head"><a href="#/reference" class="smallcap dark">← REFERENCE</a><h1>협력업체 소개</h1></header>'+
+ '<section class="bigcontainer verified-partners-section" aria-labelledby="logosEventTitle">'+
+ '<h2 id="logosEventTitle">행사 포토존 로고</h2>'+
+ '<div class="verified-logo-grid" role="list">'+actualEventLogos.map(l=>actualPartnerLogoCard(l,"event")).join("")+'</div></section>'+
+ '<section class="bigcontainer verified-partners-section" aria-labelledby="logosCompanyTitle">'+
+ '<h2 id="logosCompanyTitle">회사소개서 수록 로고</h2>'+
+ '<div class="verified-logo-grid" role="list">'+actualCompanyLogos.map(l=>actualPartnerLogoCard(l,"company")).join("")+'</div></section>'+
+ '<footer class="bigcontainer verified-partners-foot">'+
+ '<p>원본 자료에 수록된 로고이며, 각 기관·브랜드의 현재 제휴 또는 공식 후원을 의미하지 않습니다.</p>'+
+ '<a href="#/reference" class="back">← 목록으로 돌아가기</a></footer></main>';
 }
 
 function creatorReferenceDetail(){
