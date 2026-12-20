@@ -93,7 +93,7 @@ return hero+cities+roadmap+panels+benefits+platform+'<section class="section-pad
 function refCard(r){
  if(r.key==="partners")return '<button class="ref-tile partners-ref-tile" type="button" data-ref="partners">'+
  '<figure class="verified-logo-preview"><div class="verified-logo-preview-grid">'+
- actualEventLogos.slice(0,12).map(l=>actualPartnerLogoCard(l,"event")).join("")+'</div></figure>'+
+ actualBrandPartnerLogos.slice(0,12).map(actualPartnerLogoCard).join("")+'</div></figure>'+
  '<h3>'+r.title+'</h3><p>'+r.small+'</p></button>';
  return '<button class="ref-tile" type="button" data-ref="'+r.key+'"><figure>'+photo(r.img,r.alt,r.key==="beauty"?"contain":"")+'</figure><h3>'+r.title+'</h3><p>'+r.small+'</p></button>';
 }
@@ -106,26 +106,35 @@ function referenceDetail(key){if(key==="shanghai-event")return eventReferenceDet
    Other marks are crisp typographic nameplates, not redrawn trademark artwork. */
 /* Exact brand artwork from uploaded K-POP photozone and company introduction PDF. */
 
-/* Source-verified, actual user ZIP and CoreGate intro PDF logo images.
- * No generated or inferred logo graphics are used. */
+/* Source-verified logos: only user ZIP photowall images and company-introduction images.
+ * Duplicate Shanghai Korean Chamber of Commerce mark (event id 05) was omitted.
+ * Government/public institutions are NOT conflated with chambers and schools. */
 const actualEventLogos=[{"id":"01","name":"1.png","dark":false},{"id":"02","name":"10.png","dark":false},{"id":"03","name":"11.png","dark":false},{"id":"04","name":"17.png","dark":false},{"id":"05","name":"18.png","dark":false},{"id":"06","name":"2.png","dark":false},{"id":"07","name":"21.png","dark":false},{"id":"08","name":"22_1.png","dark":false},{"id":"09","name":"23.png","dark":false},{"id":"10","name":"24.png","dark":false},{"id":"11","name":"25.png","dark":false},{"id":"12","name":"3.png","dark":false},{"id":"13","name":"30.png","dark":false},{"id":"14","name":"34.png","dark":false},{"id":"15","name":"4.png","dark":false},{"id":"16","name":"5.png","dark":false},{"id":"17","name":"6.png","dark":false},{"id":"18","name":"7.png","dark":false},{"id":"19","name":"8.png","dark":false},{"id":"20","name":"9.png","dark":false},{"id":"21","name":"COQ DE DOSAN_심볼_흰색_투명.png","dark":true},{"id":"22","name":"FIXUP_로고_투명.png","dark":false},{"id":"23","name":"G-beauty_로고_가로_투명.png","dark":false},{"id":"24","name":"KakaoTalk_20261111_050601335.png","dark":true},{"id":"25","name":"KIMChi.png","dark":false},{"id":"26","name":"Kpop.png","dark":false},{"id":"27","name":"MARINAVI.png","dark":false},{"id":"28","name":"TONEs_CLINIC뺀_투명.png","dark":false},{"id":"29","name":"黑色.png","dark":false}];
 const actualCompanyLogos=[{"id":"117","name":"JMsolution","dark":false},{"id":"118","name":"KUNDAL","dark":false},{"id":"119","name":"V&A BEAUTY","dark":false},{"id":"121","name":"J MEDICAL Inter","dark":false},{"id":"122","name":"KBIOS","dark":false},{"id":"123","name":"Biostar Nature Cell","dark":false},{"id":"124","name":"HELIOD","dark":false},{"id":"125","name":"miel","dark":false},{"id":"126","name":"OSSION","dark":false},{"id":"127","name":"Sansim","dark":false},{"id":"128","name":"Coreana","dark":false},{"id":"129","name":"KOTRA 무역투자24","dark":false},{"id":"130","name":"KOSME","dark":false},{"id":"131","name":"AHC","dark":false},{"id":"132","name":"MEDIHEAL","dark":false},{"id":"133","name":"APRILSKIN","dark":false},{"id":"134","name":"SK-II","dark":false},{"id":"135","name":"THE WHOO","dark":false},{"id":"136","name":"Sulwhasoo","dark":false}];
-function actualPartnerLogoCard(item,origin){
- const label=item.name.replace(/\.png$/i,"").replace(/_/g," ");
+const actualInstitutionNames={"12":"주상하이 대한민국 총영사관","13":"KSAS (기관명 확인 필요)","15":"주상하이 한국문화원","16":"상해한국학교","17":"한국보건산업진흥원","18":"한국농수산식품유통공사(aT)","20":"경상남도","129":"KOTRA","130":"중소벤처기업진흥공단(KOSME)","01":"상하이한국상회(한국인회)","03":"한국무역협회(KITA) 상하이","04":"상해화동한인여성경제인회","05":"상하이한국상회(한국인회) - 중복","06":"재외동포청","07":"상해 화동 한국 IT 기업협의회","08":"충청남도","09":"대구광역시"};
+const actualBrandPartnerLogos=[{"id":"02","name":"10.png","dark":false,"source":"event"},{"id":"10","name":"24.png","dark":false,"source":"event"},{"id":"11","name":"25.png","dark":false,"source":"event"},{"id":"14","name":"34.png","dark":false,"source":"event"},{"id":"19","name":"8.png","dark":false,"source":"event"},{"id":"21","name":"COQ DE DOSAN_심볼_흰색_투명.png","dark":true,"source":"event"},{"id":"22","name":"FIXUP_로고_투명.png","dark":false,"source":"event"},{"id":"23","name":"G-beauty_로고_가로_투명.png","dark":false,"source":"event"},{"id":"24","name":"KakaoTalk_20261111_050601335.png","dark":true,"source":"event"},{"id":"25","name":"KIMChi.png","dark":false,"source":"event"},{"id":"26","name":"Kpop.png","dark":false,"source":"event"},{"id":"27","name":"MARINAVI.png","dark":false,"source":"event"},{"id":"28","name":"TONEs_CLINIC뺀_투명.png","dark":false,"source":"event"},{"id":"29","name":"黑色.png","dark":false,"source":"event"},{"id":"117","name":"JMsolution","dark":false,"source":"company"},{"id":"118","name":"KUNDAL","dark":false,"source":"company"},{"id":"119","name":"V&A BEAUTY","dark":false,"source":"company"},{"id":"121","name":"J MEDICAL Inter","dark":false,"source":"company"},{"id":"122","name":"KBIOS","dark":false,"source":"company"},{"id":"123","name":"Biostar Nature Cell","dark":false,"source":"company"},{"id":"124","name":"HELIOD","dark":false,"source":"company"},{"id":"125","name":"miel","dark":false,"source":"company"},{"id":"126","name":"OSSION","dark":false,"source":"company"},{"id":"127","name":"Sansim","dark":false,"source":"company"},{"id":"128","name":"Coreana","dark":false,"source":"company"},{"id":"131","name":"AHC","dark":false,"source":"company"},{"id":"132","name":"MEDIHEAL","dark":false,"source":"company"},{"id":"133","name":"APRILSKIN","dark":false,"source":"company"},{"id":"134","name":"SK-II","dark":false,"source":"company"},{"id":"135","name":"THE WHOO","dark":false,"source":"company"},{"id":"136","name":"Sulwhasoo","dark":false,"source":"company"}];
+const actualGovernmentLogos=[{"id":"06","name":"재외동포청","dark":false,"source":"event"},{"id":"08","name":"충청남도","dark":false,"source":"event"},{"id":"09","name":"대구광역시","dark":false,"source":"event"},{"id":"12","name":"주상하이 대한민국 총영사관","dark":false,"source":"event"},{"id":"15","name":"주상하이 한국문화원","dark":false,"source":"event"},{"id":"17","name":"한국보건산업진흥원","dark":false,"source":"event"},{"id":"18","name":"한국농수산식품유통공사(aT)","dark":false,"source":"event"},{"id":"20","name":"경상남도","dark":false,"source":"event"},{"id":"129","name":"KOTRA","dark":false,"source":"company"},{"id":"130","name":"중소벤처기업진흥공단(KOSME)","dark":false,"source":"company"}];
+const actualAssociationLogos=[{"id":"01","name":"상하이한국상회(한국인회)","dark":false,"source":"event"},{"id":"03","name":"한국무역협회(KITA) 상하이","dark":false,"source":"event"},{"id":"04","name":"상해화동한인여성경제인회","dark":false,"source":"event"},{"id":"07","name":"상해 화동 한국 IT 기업협의회","dark":false,"source":"event"},{"id":"13","name":"KSAS (기관명 확인 필요)","dark":false,"source":"event"},{"id":"16","name":"상해한국학교","dark":false,"source":"event"}];
+function actualPartnerLogoCard(item){
+ const label=actualInstitutionNames[item.id] || item.name.replace(/\\.png$/i,"").replace(/_/g," ");
  return '<div class="verified-logo-card'+(item.dark?' verified-logo-dark':'')+'" role="listitem" aria-label="'+label+'">'+
- '<span class="verified-logo-visual real-logo-'+origin+'-'+item.id+'" role="img" aria-label="'+label+' 로고"></span></div>';
+ '<span class="verified-logo-visual real-logo-'+item.source+'-'+item.id+'" role="img" aria-label="'+label+' 로고"></span></div>';
 }
 function partnersReferenceDetail(){
  return '<main class="verified-partners-page">'+
  '<header class="bigcontainer verified-partners-head"><a href="#/reference" class="smallcap dark">← REFERENCE</a><h1>협력업체 소개</h1></header>'+
- '<section class="bigcontainer verified-partners-section" aria-labelledby="logosEventTitle">'+
- '<h2 id="logosEventTitle">행사 포토존 로고</h2>'+
- '<div class="verified-logo-grid" role="list">'+actualEventLogos.map(l=>actualPartnerLogoCard(l,"event")).join("")+'</div></section>'+
- '<section class="bigcontainer verified-partners-section" aria-labelledby="logosCompanyTitle">'+
- '<h2 id="logosCompanyTitle">회사소개서 수록 로고</h2>'+
- '<div class="verified-logo-grid" role="list">'+actualCompanyLogos.map(l=>actualPartnerLogoCard(l,"company")).join("")+'</div></section>'+
- '<footer class="bigcontainer verified-partners-foot">'+
- '<p>원본 자료에 수록된 로고이며, 각 기관·브랜드의 현재 제휴 또는 공식 후원을 의미하지 않습니다.</p>'+
+ '<section class="bigcontainer verified-partners-section" aria-labelledby="logoBrandTitle">'+
+ '<div class="verified-section-heading"><h2 id="logoBrandTitle">브랜드 · 기업</h2><span>BRANDS & COMPANIES</span></div>'+
+ '<div class="verified-logo-grid" role="list">'+actualBrandPartnerLogos.map(actualPartnerLogoCard).join("")+'</div></section>'+
+ '<section class="verified-public-wrap" aria-labelledby="logoPublicTitle">'+
+ '<div class="bigcontainer verified-partners-section verified-public-section">'+
+ '<div class="verified-section-heading"><h2 id="logoPublicTitle">협업 정부기관 · 유관단체</h2><span>PUBLIC & ASSOCIATED ORGANIZATIONS</span></div>'+
+ '<h3 class="verified-subheading">정부 · 공공기관</h3>'+
+ '<div class="verified-logo-grid" role="list">'+actualGovernmentLogos.map(actualPartnerLogoCard).join("")+'</div>'+
+ '<h3 class="verified-subheading second">협회 · 교육기관 · 유관단체</h3>'+
+ '<div class="verified-logo-grid" role="list">'+actualAssociationLogos.map(actualPartnerLogoCard).join("")+'</div>'+
+ '</div></section>'+
+ '<footer class="bigcontainer verified-partners-foot"><p>제공된 행사 포토존과 회사소개서에 수록된 로고를 분류한 자료입니다. 로고 표시는 현재의 공식 제휴·후원 또는 기관 승인 사실을 의미하지 않습니다.</p>'+
  '<a href="#/reference" class="back">← 목록으로 돌아가기</a></footer></main>';
 }
 

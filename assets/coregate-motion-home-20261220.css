@@ -618,3 +618,14 @@ background:transparent;border:0;border-radius:50%;cursor:pointer;
 @media(max-width:1100px){.verified-logo-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}}
 @media(max-width:720px){.verified-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.verified-logo-card{min-height:100px;padding:12px}.verified-partners-head{padding-top:38px}}
 @media(max-width:510px){.verified-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.verified-logo-card{min-height:90px;padding:9px}.verified-partners-section{padding:26px 0 35px}.verified-partners-section+.verified-partners-section{padding-top:30px}.verified-partners-head h1{font-size:40px}.verified-logo-preview{padding:12px!important}.verified-logo-preview .verified-logo-card{padding:3px}}
+
+/* Logo portfolio: companies separate from official institutions and member associations. */
+.verified-section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:25px}
+.verified-section-heading h2{margin:0;font-size:clamp(23px,2.3vw,32px);font-weight:850;color:#1d4354;letter-spacing:-.045em}
+.verified-section-heading>span{font-size:10px;letter-spacing:.13em;color:#7297a4;font-weight:800}
+.verified-public-wrap{background:#f5f8fa;border-top:1px solid #e5ecef;border-bottom:1px solid #e3ebef;padding:10px 0 32px}
+.verified-public-section{border-top:0!important}
+.verified-public-section .verified-logo-card{background:#fff}
+.verified-subheading{font-size:13px;font-weight:750;letter-spacing:-.02em;margin:10px 0 18px;color:#50798b}
+.verified-subheading.second{margin-top:38px}
+@media(max-width:600px){.verified-public-wrap{padding:7px 0 15px}.verified-section-heading{gap:7px}.verified-section-heading h2{font-size:24px}.verified-section-heading>span{font-size:9px}.verified-subheading{font-size:12px}}
