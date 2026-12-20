@@ -101,11 +101,11 @@ const places=[
 ];
 function team(){return '<section class="team-title bigcontainer"><p class="smallcap">OUR NETWORK</p><h1>TEAM</h1><p class="copy" style="margin-top:20px">한국과 중국의 현지 업무 범위와 사무실 정보를 지역별로 확인하실 수 있습니다.</p></section>'+
 '<section class="bigcontainer map-and-info">'+
-'<div class="team-geo-shell"><div class="team-map-heading"><span>KOREA × CHINA</span><strong>LOCAL BUSINESS NETWORK</strong></div>'+
+'<div class="team-geo-shell"><div class="team-map-heading"><span>COREGATE GLOBAL / NETWORK</span><button type="button" class="team-map-mode" data-geo-switch aria-pressed="false">상세 지도 보기 ↗</button></div>'+
 '<div id="teamGeoMap" class="team-geo-map" role="region" aria-label="실제 한국·중국 지형 지도와 도시 중심 지점">'+
 '<div class="team-geo-local"><img class="team-geo-vector" src="/assets/coregate-east-asia-network-map.svg" alt="Natural Earth 기반 한국·중국 지형. 서울, 상하이, 칭다오, 린이, 허페이 도시 중심 표시" loading="eager">'+
 teamGeoLocations.map(info=>'<button type="button" class="team-static-hotspot'+(info.place===0?" selected":"")+'" data-geo-place="'+info.place+'" aria-label="'+info.label+' 업무 상세 보기" title="'+info.label+'" style="left:'+((info.lng-94)/46*100).toFixed(3)+'%;top:'+((teamGeoMerc(47)-teamGeoMerc(info.lat))/(teamGeoMerc(47)-teamGeoMerc(24))*100).toFixed(3)+'%"><span class="sr-only">'+info.label+'</span></button>').join('')+'</div></div>'+
-'<div class="team-map-footer"><span>서울 · 상하이 · 칭다오 · 린이 · 허페이</span><span>도시 중심 좌표 · Natural Earth 지형 자료. 사무실 건물의 위치는 아닙니다.</span></div>'+
+'<div class="team-map-footer"><span>SEOUL &nbsp; / &nbsp; SHANGHAI &nbsp; / &nbsp; QINGDAO · LINYI &nbsp; / &nbsp; HEFEI</span><span>도시 중심 좌표 · Natural Earth 지형 자료. 사무실 건물의 위치는 아닙니다.</span></div>'+
 '<p id="teamMapStatus" class="team-map-status" role="status" aria-live="polite" hidden></p></div>'+
 '<div class="map-panel" id="mapPanel">'+placePanel(0)+'</div></section>'+
 '<section class="bigcontainer section-pad"><div class="platforms-grid"><div><span class="smallcap">LOCAL COORDINATION</span><h2 class="h2" style="margin:15px 0">역할을 분명하게 나누는<br>현장 중심 협업</h2><p class="copy">지도에는 도시별 사업 협력 지역을 표시했습니다. 지역 표시는 해당 도시에 코어게이트글로벌의 독립 지사가 있다는 의미가 아닙니다. 허페이의 사무실은 현지 협력사 안휘란닝칭 소속입니다.</p>'+btn("사업 상담","contact")+'</div><div>'+photo("network","한중 사업 네트워크 관련 이미지")+'</div></div></section>'}
@@ -133,7 +133,7 @@ const teamGeoLocations=[
 {label:"LINYI",lat:35.06306,lng:118.34278,place:2},
 {label:"HEFEI",lat:31.8206,lng:117.2273,place:3}
 ];
-let teamGeoMap=null,teamGeoMarkers=[],teamMapLibraryPromise=null;
+let teamGeoMap=null,teamGeoMarkers=[],teamMapLibraryPromise=null,teamGeoStaticMarkup=null,teamGeoViewingStreet=false;
 function loadTeamMapLibrary(){
 if(window.L && typeof window.L.map==="function")return Promise.resolve(window.L);
 if(teamMapLibraryPromise)return teamMapLibraryPromise;
@@ -163,13 +163,28 @@ teamGeoMarkers.forEach(m=>m.marker.setIcon(makeTeamGeoPin(m.place===i)));id("tea
 }
 function cleanupTeamMap(){
 if(teamGeoMap){teamGeoMap.remove();teamGeoMap=null;}
-teamGeoMarkers=[];
+teamGeoMarkers=[];teamGeoViewingStreet=false;
+}
+function toggleTeamMapMode(){
+const holder=id("teamGeoMap"),button=document.querySelector("[data-geo-switch]");
+if(!holder||!button)return;
+const msg=id("teamMapStatus");
+if(teamGeoViewingStreet){
+cleanupTeamMap();holder.innerHTML=teamGeoStaticMarkup||"";teamGeoStaticMarkup=null;
+button.textContent="상세 지도 보기 ↗";button.setAttribute("aria-pressed","false");
+holder.classList.remove("is-street-map");
+if(msg)msg.hidden=true;
+}else{
+teamGeoStaticMarkup=holder.innerHTML;teamGeoViewingStreet=true;
+holder.classList.add("is-street-map");button.textContent="디자인 지도로 돌아가기 ↶";button.setAttribute("aria-pressed","true");
+initTeamGeoMap();
+}
 }
 function initTeamGeoMap(){
 const holder=id("teamGeoMap");
 if(!holder)return;
 loadTeamMapLibrary().then(()=>{
-if(id("teamGeoMap")!==holder||teamGeoMap)return;
+if(id("teamGeoMap")!==holder||teamGeoMap||!teamGeoViewingStreet)return;
 holder.innerHTML="";
 const map=L.map(holder,{scrollWheelZoom:false,zoomControl:true,attributionControl:true,preferCanvas:false});
 teamGeoMap=map;
@@ -190,7 +205,11 @@ return {place:info.place,marker};
 map.fitBounds([[28.7,112.5],[42.7,133.8]],{animate:false,padding:[8,10],maxZoom:6});
 requestAnimationFrame(()=>{if(teamGeoMap===map)map.invalidateSize(false)});
 }).catch(()=>{
-if(id("teamGeoMap")!==holder)return;
+if(id("teamGeoMap")!==holder||!teamGeoViewingStreet)return;
+teamGeoViewingStreet=false;holder.classList.remove("is-street-map");
+holder.innerHTML=teamGeoStaticMarkup||holder.innerHTML;teamGeoStaticMarkup=null;
+const modeBtn=document.querySelector("[data-geo-switch]");
+if(modeBtn){modeBtn.textContent="상세 지도 보기 ↗";modeBtn.setAttribute("aria-pressed","false");}
 /* Natural Earth map and clickable coordinates stay in place when external tiles are unavailable. */
 const msg=id("teamMapStatus");
 if(msg){msg.hidden=false;msg.textContent="실제 국가 경계와 도시 위치를 표시하는 대체 지도를 사용 중입니다. 지도의 지점을 클릭하면 지역 정보를 볼 수 있습니다.";}
@@ -199,9 +218,9 @@ if(msg){msg.hidden=false;msg.textContent="실제 국가 경계와 도시 위치�
 
 let observer=null;
 function initMotion(){if(observer)observer.disconnect();observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in-view")})},{threshold:.1,rootMargin:"0px 0px -20px 0px"});document.querySelectorAll(".fade-rise").forEach(el=>observer.observe(el));if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".fade-rise").forEach(x=>x.classList.add("in-view"))}}
-function render(){closeModal();cleanupTeamMap();const parts=(location.hash||"#/home").slice(2).split("/"),page=parts[0]||"home",sub=parts[1]||"";const site=id("root");site.innerHTML=page==="home"?home():page==="reference"?(sub?referenceDetail(sub):reference()):page==="team"?team():page==="newsletter"?newsletter():page==="about"?about():page==="contact"?contact():page==="service"?service(sub):home();document.querySelectorAll("[data-nav]").forEach(n=>n.classList.toggle("current",n.dataset.nav===page));id("siteNav").classList.remove("open");id("menuMobile").setAttribute("aria-expanded","false");window.scrollTo({top:0,behavior:"instant"});document.title=page==="home"?"COREGATE GLOBAL | 한국·중국 브랜드 진출과 현지 커머스": "COREGATE GLOBAL | "+page.toUpperCase();initMotion();if(page==="team")initTeamGeoMap()}
+function render(){closeModal();cleanupTeamMap();const parts=(location.hash||"#/home").slice(2).split("/"),page=parts[0]||"home",sub=parts[1]||"";const site=id("root");site.innerHTML=page==="home"?home():page==="reference"?(sub?referenceDetail(sub):reference()):page==="team"?team():page==="newsletter"?newsletter():page==="about"?about():page==="contact"?contact():page==="service"?service(sub):home();document.querySelectorAll("[data-nav]").forEach(n=>n.classList.toggle("current",n.dataset.nav===page));id("siteNav").classList.remove("open");id("menuMobile").setAttribute("aria-expanded","false");window.scrollTo({top:0,behavior:"instant"});document.title=page==="home"?"COREGATE GLOBAL | 한국·중국 브랜드 진출과 현지 커머스": "COREGATE GLOBAL | "+page.toUpperCase();initMotion()}
 let animating=false;function scrollUpdate(){if(animating)return;animating=true;requestAnimationFrame(()=>{const pts=document.querySelectorAll(".pull-panel");pts.forEach((panel,i)=>{const next=pts[i+1];if(!next)return;const top=next.getBoundingClientRect().top;const h=window.innerHeight-72;const fraction=Math.max(0,Math.min(1,(h-top)/h));panel.style.filter="brightness("+(1-.085*fraction)+")";panel.style.transform="scale("+(1-.027*fraction)+")"});const road=id("roadCurve");if(road){const box=road.getBoundingClientRect();let p=Math.max(0,Math.min(1,(window.innerHeight-box.top)/window.innerHeight));road.style.strokeDashoffset=String(-p*100)}animating=false})}
-function clickDelegate(e){const staticPin=e.target.closest("[data-geo-place]");if(staticPin){selectTeamPlace(Number(staticPin.dataset.geoPlace));return}const city=e.target.closest("[data-city]");if(city){if(cityProfiles[city.dataset.city])modal(city.dataset.city);return}
+function clickDelegate(e){const mode=e.target.closest("[data-geo-switch]");if(mode){toggleTeamMapMode();return}const staticPin=e.target.closest("[data-geo-place]");if(staticPin){selectTeamPlace(Number(staticPin.dataset.geoPlace));return}const city=e.target.closest("[data-city]");if(city){if(cityProfiles[city.dataset.city])modal(city.dataset.city);return}
 const offer=e.target.closest("[data-service]");if(offer){location.hash="#/service/"+offer.dataset.service;return}
 const ref=e.target.closest("[data-ref]");if(ref){location.hash="#/reference/"+ref.dataset.ref;return}
 const f=e.target.closest("[data-filter]");if(f){document.querySelectorAll("[data-filter]").forEach(z=>z.classList.toggle("sel",z===f));id("referenceGrid").innerHTML=references.filter(r=>f.dataset.filter==="all"||r.kind===f.dataset.filter).map(refCard).join("");return}

@@ -312,3 +312,24 @@ background:transparent;border:0;border-radius:50%;cursor:pointer;
 .team-map-footer{line-height:1.6}
 .team-static-hotspot{width:32px;height:32px}
 }
+
+/* TEAM editorial cinematic grade: harmonizes with the homepage Shanghai skyline.
+   Geographic vector content is still sourced from Natural Earth. */
+.team-geo-shell{border:1px solid #c5e2e9;border-radius:18px;background:#cdeff3;box-shadow:0 25px 55px rgba(30,89,106,.13);overflow:hidden}
+.team-map-heading{padding:18px 24px;background:linear-gradient(112deg,#14465c,#296d83 65%,#3a879b);border-bottom:1px solid rgba(219,252,255,.35);color:#fff}
+.team-map-heading span{color:#e2f6f8;font-size:11px;font-weight:800;letter-spacing:.17em}
+.team-map-mode{display:inline-flex;justify-content:center;align-items:center;min-height:37px;background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(237,250,255,.65);border-radius:99px;padding:7px 14px;font-size:11px;letter-spacing:.03em;font-weight:750;transition:background .2s ease,transform .2s ease}
+.team-map-mode:hover,.team-map-mode:focus-visible{background:rgba(255,255,255,.25);transform:translateY(-1px)}
+.team-map-footer{background:linear-gradient(100deg,#f4fbfb,#e7f4f6);border-top:1px solid #c1dfe4;padding:17px 23px;gap:9px}
+.team-map-footer span:first-child{font-weight:800;letter-spacing:.07em;color:#27576a;font-size:9.5px}
+.team-map-footer span:last-child{color:#668995}
+.team-geo-map,.team-geo-map.leaflet-container{background:#b9e0e9 url("/assets/coregate-east-asia-network-map.svg") center/contain no-repeat}
+.team-geo-vector{filter:saturate(1.06) contrast(1.015)}
+.team-geo-map.is-street-map .leaflet-tile-pane{filter:saturate(.80) hue-rotate(1deg) contrast(.94)}
+.team-geo-map.is-street-map .leaflet-control-attribution{background:rgba(248,253,253,.94);font-size:10px}
+.team-static-hotspot{border-radius:50%;box-shadow:none;transition:box-shadow .18s ease}
+.team-static-hotspot.selected{box-shadow:0 0 0 2px rgba(198,154,95,.75) inset,0 0 0 6px rgba(241,255,250,.15)}
+.map-panel figure{position:relative;border-radius:10px;overflow:hidden;background:#e8f4f5}
+.map-panel figure img{filter:saturate(1.08) contrast(1.05) brightness(.97)}
+.map-panel figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(89,171,194,.12),transparent 55%,rgba(15,73,93,.10));mix-blend-mode:screen}
+@media(max-width:540px){.team-geo-shell{border-radius:12px}.team-map-heading{padding:12px 15px;gap:8px}.team-map-heading span{font-size:9px;letter-spacing:.07em}.team-map-mode{font-size:9px;padding:8px 11px;min-height:34px}.team-map-footer{padding:14px 16px}.team-map-footer span:first-child{font-size:9px;letter-spacing:.03em}}
