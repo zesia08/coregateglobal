@@ -764,3 +764,37 @@ background:transparent;border:0;border-radius:50%;cursor:pointer;
     margin-top: 24px;
   }
 }
+
+/* Contact: replace decorative city placeholder with a genuine interactive map.
+   Seoul uses OpenStreetMap; Shanghai/Hefei use Amap embedded POI search. */
+.contact .office-map-shell{
+ margin-top:32px;border:1px solid #e0e9eb;background:#fff;
+ box-shadow:0 9px 28px rgba(18,46,59,.035);overflow:hidden;
+}
+.contact .office-map-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#f3f8f9;border-bottom:1px solid #d8e5e8}
+.contact .office-map-tabs button{
+ display:flex;align-items:center;justify-content:center;min-height:49px;
+ background:transparent;border:0;border-bottom:3px solid transparent;
+ color:#607981;font-size:11px;font-weight:800;letter-spacing:.09em;
+ cursor:pointer;transition:color .18s ease,background .18s ease,border-color .18s ease;
+}
+.contact .office-map-tabs button+button{border-left:1px solid #e1eaeb}
+.contact .office-map-tabs button.selected{
+ color:#175f72;border-bottom-color:#62aebe;background:#fff;
+}
+.contact .office-map-tabs button:hover,
+.contact .office-map-tabs button:focus-visible{color:#165d71;background:#fff;outline-offset:-3px}
+.contact .office-map-frame-box{width:100%;height:clamp(265px,25vw,360px);position:relative;background:#e8f1f0}
+.contact .office-map-frame-box iframe{width:100%;height:100%;border:0;display:block}
+.contact .office-map-foot{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;border-top:1px solid #e8eeee}
+.contact .office-map-foot strong{font-size:11px;font-weight:800;letter-spacing:.05em;color:#526b73;line-height:1.5}
+.contact .office-map-foot a{white-space:nowrap;color:#23798b;font-size:12px;font-weight:800;border-bottom:1px solid #76b6c2;padding-bottom:4px}
+.contact .office-map-foot a:hover{color:#154e5c}
+@media(max-width:800px){.contact .office-map-frame-box{height:340px}}
+@media(max-width:540px){
+ .contact .office-map-frame-box{height:280px}
+ .contact .office-map-tabs button{min-height:46px;font-size:10px}
+ .contact .office-map-foot{padding:12px 13px;align-items:flex-start;gap:8px}
+ .contact .office-map-foot strong{font-size:10px;max-width:62%}
+ .contact .office-map-foot a{font-size:11px}
+}
