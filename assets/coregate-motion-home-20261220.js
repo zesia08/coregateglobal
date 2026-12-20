@@ -92,7 +92,80 @@ return hero+cities+roadmap+panels+benefits+platform+'<section class="section-pad
 }
 function refCard(r){return '<button class="ref-tile" type="button" data-ref="'+r.key+'"><figure>'+photo(r.img,r.alt,r.key==="beauty"?"contain":"")+'</figure><h3>'+r.title+'</h3><p>'+r.small+'</p></button>'}
 function reference(){return '<div class="reference-hero bigcontainer"><h1>REFERENCE</h1><p class="ref-sub">코어게이트글로벌이 진행하거나 준비 중인 프로젝트 기록입니다.</p><div class="filterbar"><button type="button" class="sel" data-filter="all">ALL</button><button type="button" data-filter="culture">CULTURE</button><button type="button" data-filter="trade">DISTRIBUTION</button><button type="button" data-filter="creator">CREATOR</button><button type="button" data-filter="education">EDUCATION</button><button type="button" data-filter="beauty">BEAUTY</button><button type="button" data-filter="live">LIVE</button></div></div><div class="bigcontainer" style="padding-bottom:120px"><div class="ref-grid" id="referenceGrid">'+references.map(refCard).join('')+'</div></div>'}
-function referenceDetail(key){const r=references.find(x=>x.key===key);if(!r)return reference();return '<div class="ref-detail bigcontainer"><a href="#/reference" class="smallcap dark">← REFERENCE</a><p class="smallcap" style="margin-top:65px">'+r.small+'</p><h2 style="font-size:clamp(28px,3.7vw,56px);margin-top:17px">'+r.title+'</h2><p style="color:#65757b;max-width:730px;margin:20px 0 55px">'+r.body+'</p><div class="grid"><div>'+photo(r.img,r.alt,r.key==="beauty"?"contain":"")+'</div><div>'+photo(r.second,r.title+" 관련 이미지","contain")+'</div></div><p class="copy" style="margin-top:30px">실제 수행 범위와 확정 여부를 구분하여 표시합니다.</p><a class="back" href="#/reference">← 목록으로 돌아가기</a></div>'}
+function referenceDetail(key){if(key==="shanghai-event")return eventReferenceDetail();const r=references.find(x=>x.key===key);if(!r)return reference();return '<div class="ref-detail bigcontainer"><a href="#/reference" class="smallcap dark">← REFERENCE</a><p class="smallcap" style="margin-top:65px">'+r.small+'</p><h2 style="font-size:clamp(28px,3.7vw,56px);margin-top:17px">'+r.title+'</h2><p style="color:#65757b;max-width:730px;margin:20px 0 55px">'+r.body+'</p><div class="grid"><div>'+photo(r.img,r.alt,r.key==="beauty"?"contain":"")+'</div><div>'+photo(r.second,r.title+" 관련 이미지","contain")+'</div></div><p class="copy" style="margin-top:30px">실제 수행 범위와 확정 여부를 구분하여 표시합니다.</p><a class="back" href="#/reference">← 목록으로 돌아가기</a></div>'}
+
+/* Shared 2026 Shanghai K-POP event archive: 30 distinct on-site photographs. */
+const eventGalleryPhotos=["archive/audience-05.webp","archive/audience-09.webp","archive/audience-08.webp","archive/people-02.webp","archive/audience-01.webp","archive/audience-10.webp","archive/audience-03.webp","archive/people-12.webp","archive/audience-07.webp","archive/people-03.webp","archive/audience-06.webp","archive/people-01.webp","archive/audience-04.webp","archive/people-04.webp","archive/audience-11.webp","archive/people-05.webp","archive/audience-02.webp","archive/people-07.webp","archive/audience-12.webp","archive/people-08.webp","archive/people-09.webp","archive/people-10.webp","archive/stage-01.webp","archive/stage-02.webp","archive/stage-03.webp","archive/stage-04.webp","archive/stage-05.webp","archive/stage-07.webp","archive/stage-09.webp","archive/stage-11.webp"];
+const eventGalleryLabels=eventGalleryPhotos.map((file,i)=>{
+const category=file.includes("audience-")?"관람객·현장 전경":file.includes("people-")?"참가자·행사 현장":"K-POP 무대";
+return "상하이 K-POP 행사 "+category+" 사진 "+String(i+1).padStart(2,"0");
+});
+let eventGalleryIndex=-1;
+function eventReferenceDetail(){
+const gallery=eventGalleryPhotos.map((file,i)=>'<button type="button" class="event-gallery-item'+(i%9===0?" wide":"")+'" data-event-photo="'+i+'" aria-label="'+eventGalleryLabels[i]+' 확대 보기">'+
+'<img src="/assets/cg-img/'+file+'" alt="'+eventGalleryLabels[i]+'" loading="'+(i<5?"eager":"lazy")+'" decoding="async">'+
+'<span class="event-photo-number">'+String(i+1).padStart(2,"0")+' / 30</span></button>').join("");
+return '<div class="event-page">'+
+'<section class="event-film" aria-label="상하이 K-POP NEXT STAGE 행사 하이라이트 영상">'+
+'<video id="eventFilm" autoplay muted loop playsinline preload="metadata" poster="/assets/cg-img/archive/audience-09.webp" aria-label="2026 상하이 K-POP NEXT STAGE 행사 하이라이트 영상">'+
+'<source src="/assets/cg-video/event-highlight-01.mp4" media="(max-width:700px)" type="video/mp4">'+
+'<source src="/assets/cg-video/event-highlight-01-1080p.mp4" type="video/mp4">'+
+'동영상을 지원하지 않는 브라우저입니다. 아래 행사 사진을 확인해 주세요.</video>'+
+'<div class="event-film-shade" aria-hidden="true"></div>'+
+'<div class="event-film-content"><span class="event-eyebrow">COREGATE GLOBAL / PROJECT ARCHIVE</span>'+
+'<h1>K-POP NEXT STAGE <span>SHANGHAI</span></h1>'+
+'<p>2026 상하이 문화행사 현장 기록</p></div>'+
+'<div class="event-film-controls">'+
+'<button type="button" data-event-play aria-label="영상 재생 또는 일시정지">일시정지 Ⅱ</button>'+
+'<button type="button" data-event-sound aria-label="영상 소리 켜기 또는 끄기">소리 켜기 ♫</button>'+
+'</div>'+
+'<a class="event-film-scroll" href="#eventGallery">현장 사진 보기 ↓</a>'+
+'</section>'+
+'<section class="event-intro bigcontainer">'+
+'<div><a class="smallcap dark" href="#/reference">← REFERENCE</a><p class="event-intro-kicker">CULTURE / LIVE / SHANGHAI</p><h2>현장의 열기와<br>무대의 순간들</h2></div>'+
+'<div><p>상하이 문화행사에서 진행된 K-POP 참가 프로그램, 무대 운영 및 브랜드 협찬 관련 현장 모습을 기록했습니다.</p>'+
+'<p>실제 행사 사진과 기존 하이라이트 영상으로 현장 분위기를 확인할 수 있습니다.</p>'+
+'<span class="event-intro-label">EVENT RECORD · 30 PHOTOS</span></div></section>'+
+'<section id="eventGallery" class="event-gallery-section bigcontainer" aria-labelledby="eventGalleryHeading">'+
+'<div class="event-gallery-heading"><div><span class="smallcap dark">PHOTO ARCHIVE / SHANGHAI</span><h2 id="eventGalleryHeading">현장 사진 <em>30</em></h2></div><p>사진을 선택하면 큰 화면으로 볼 수 있습니다.</p></div>'+
+'<div class="event-gallery-grid">'+gallery+'</div>'+
+'<div class="event-gallery-note"><p>수록 사진은 행사 현장에서 촬영한 기록 자료입니다. 실제 업무 수행 범위 및 확정 여부는 별도로 구분합니다.</p>'+
+'<a href="#/reference" class="back">← 전체 프로젝트로 돌아가기</a></div></section></div>';
+}
+function syncEventFilmButtons(){
+const film=id("eventFilm");
+if(!film)return;
+const play=document.querySelector("[data-event-play]"),sound=document.querySelector("[data-event-sound]");
+if(play){play.textContent=film.paused?"재생 ▶":"일시정지 Ⅱ";play.setAttribute("aria-pressed",String(!film.paused))}
+if(sound){sound.textContent=film.muted?"소리 켜기 ♫":"소리 끄기 ♪";sound.setAttribute("aria-pressed",String(!film.muted))}
+}
+function initEventFilm(){
+const film=id("eventFilm");if(!film)return;
+["play","pause","volumechange","loadedmetadata"].forEach(evt=>film.addEventListener(evt,syncEventFilmButtons));
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){film.pause();syncEventFilmButtons();return}
+const p=film.play();
+if(p&&typeof p.catch==="function")p.catch(syncEventFilmButtons);
+syncEventFilmButtons();
+}
+function showEventPhoto(i){
+if(!Number.isInteger(i)||i<0||i>=eventGalleryPhotos.length)return;
+eventGalleryIndex=i;
+const layer=id("modalLayer");if(!layer)return;
+layer.innerHTML='<div class="event-lightbox" id="eventLightbox" role="presentation" data-photo-dismiss>'+
+'<div class="event-lightbox-dialog" role="dialog" aria-modal="true" aria-label="행사 사진 확대 보기">'+
+'<div class="event-lightbox-top"><span>SHANGHAI / PHOTO '+String(i+1).padStart(2,"0")+' OF 30</span><button type="button" data-photo-close aria-label="사진 확대 닫기">✕</button></div>'+
+'<figure><img src="/assets/cg-img/'+eventGalleryPhotos[i]+'" alt="'+eventGalleryLabels[i]+'"></figure>'+
+'<div class="event-lightbox-actions"><button type="button" data-photo-prev aria-label="이전 사진">← 이전 사진</button>'+
+'<span>'+eventGalleryLabels[i]+'</span><button type="button" data-photo-next aria-label="다음 사진">다음 사진 →</button></div>'+
+'</div></div>';
+document.body.classList.add("no-scroll");
+layer.querySelector("[data-photo-close]").focus();
+}
+function stepEventPhoto(direction){
+if(eventGalleryIndex<0)return;
+showEventPhoto((eventGalleryIndex+direction+eventGalleryPhotos.length)%eventGalleryPhotos.length);
+}
+
 const places=[
 {city:"SEOUL",title:"브랜드·수출 기획",img:"seoul",desc:cityProfiles.SEOUL.lead,address:"서울특별시 강남구 테헤란로 152 강남파이낸스센터41층",officeLabel:"SEOUL OFFICE",x:33,y:52},
 {city:"SHANGHAI",title:"현지 유통·커머스",img:"commerce",desc:cityProfiles.SHANGHAI.lead,address:"Level 29, Tower A, THREE ITC, No. 183 Hongqiao Road, Xuhui, Shanghai 200030, China",officeLabel:"SHANGHAI OFFICE",x:62,y:48},
@@ -218,9 +291,9 @@ if(msg){msg.hidden=false;msg.textContent="실제 국가 경계와 도시 위치�
 
 let observer=null;
 function initMotion(){if(observer)observer.disconnect();observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in-view")})},{threshold:.1,rootMargin:"0px 0px -20px 0px"});document.querySelectorAll(".fade-rise").forEach(el=>observer.observe(el));if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".fade-rise").forEach(x=>x.classList.add("in-view"))}}
-function render(){closeModal();cleanupTeamMap();const parts=(location.hash||"#/home").slice(2).split("/"),page=parts[0]||"home",sub=parts[1]||"";const site=id("root");site.innerHTML=page==="home"?home():page==="reference"?(sub?referenceDetail(sub):reference()):page==="team"?team():page==="newsletter"?newsletter():page==="about"?about():page==="contact"?contact():page==="service"?service(sub):home();document.querySelectorAll("[data-nav]").forEach(n=>n.classList.toggle("current",n.dataset.nav===page));id("siteNav").classList.remove("open");id("menuMobile").setAttribute("aria-expanded","false");window.scrollTo({top:0,behavior:"instant"});document.title=page==="home"?"COREGATE GLOBAL | 한국·중국 브랜드 진출과 현지 커머스": "COREGATE GLOBAL | "+page.toUpperCase();initMotion()}
+function render(){closeModal();cleanupTeamMap();const parts=(location.hash||"#/home").slice(2).split("/"),page=parts[0]||"home",sub=parts[1]||"";const site=id("root");site.innerHTML=page==="home"?home():page==="reference"?(sub?referenceDetail(sub):reference()):page==="team"?team():page==="newsletter"?newsletter():page==="about"?about():page==="contact"?contact():page==="service"?service(sub):home();document.querySelectorAll("[data-nav]").forEach(n=>n.classList.toggle("current",n.dataset.nav===page));id("siteNav").classList.remove("open");id("menuMobile").setAttribute("aria-expanded","false");window.scrollTo({top:0,behavior:"instant"});document.title=page==="home"?"COREGATE GLOBAL | 한국·중국 브랜드 진출과 현지 커머스": "COREGATE GLOBAL | "+page.toUpperCase();initMotion();if(page==="reference"&&sub==="shanghai-event")initEventFilm()}
 let animating=false;function scrollUpdate(){if(animating)return;animating=true;requestAnimationFrame(()=>{const pts=document.querySelectorAll(".pull-panel");pts.forEach((panel,i)=>{const next=pts[i+1];if(!next)return;const top=next.getBoundingClientRect().top;const h=window.innerHeight-72;const fraction=Math.max(0,Math.min(1,(h-top)/h));panel.style.filter="brightness("+(1-.085*fraction)+")";panel.style.transform="scale("+(1-.027*fraction)+")"});const road=id("roadCurve");if(road){const box=road.getBoundingClientRect();let p=Math.max(0,Math.min(1,(window.innerHeight-box.top)/window.innerHeight));road.style.strokeDashoffset=String(-p*100)}animating=false})}
-function clickDelegate(e){const mode=e.target.closest("[data-geo-switch]");if(mode){toggleTeamMapMode();return}const staticPin=e.target.closest("[data-geo-place]");if(staticPin){selectTeamPlace(Number(staticPin.dataset.geoPlace));return}const city=e.target.closest("[data-city]");if(city){if(cityProfiles[city.dataset.city])modal(city.dataset.city);return}
+function clickDelegate(e){const photo=e.target.closest("[data-event-photo]");if(photo){showEventPhoto(Number(photo.dataset.eventPhoto));return}if(e.target.closest("[data-photo-close]")||e.target.id==="eventLightbox"){eventGalleryIndex=-1;closeModal();return}if(e.target.closest("[data-photo-prev]")){stepEventPhoto(-1);return}if(e.target.closest("[data-photo-next]")){stepEventPhoto(1);return}const filmBtn=e.target.closest("[data-event-play]");if(filmBtn){const film=id("eventFilm");if(film){if(film.paused){const p=film.play();if(p?.catch)p.catch(syncEventFilmButtons)}else film.pause();syncEventFilmButtons()}return}const soundBtn=e.target.closest("[data-event-sound]");if(soundBtn){const film=id("eventFilm");if(film){film.muted=!film.muted;syncEventFilmButtons()}return}const mode=e.target.closest("[data-geo-switch]");if(mode){toggleTeamMapMode();return}const staticPin=e.target.closest("[data-geo-place]");if(staticPin){selectTeamPlace(Number(staticPin.dataset.geoPlace));return}const city=e.target.closest("[data-city]");if(city){if(cityProfiles[city.dataset.city])modal(city.dataset.city);return}
 const offer=e.target.closest("[data-service]");if(offer){location.hash="#/service/"+offer.dataset.service;return}
 const ref=e.target.closest("[data-ref]");if(ref){location.hash="#/reference/"+ref.dataset.ref;return}
 const f=e.target.closest("[data-filter]");if(f){document.querySelectorAll("[data-filter]").forEach(z=>z.classList.toggle("sel",z===f));id("referenceGrid").innerHTML=references.filter(r=>f.dataset.filter==="all"||r.kind===f.dataset.filter).map(refCard).join("");return}
@@ -228,5 +301,5 @@ const n=e.target.closest("[data-news]");if(n){document.querySelectorAll("[data-n
 const b=e.target.closest("[data-place]");if(b){selectTeamPlace(Number(b.dataset.place));return}
 if(e.target.closest("[data-dismiss]")||e.target.classList.contains("modal-root")){closeModal()}}
 function submitDelegate(e){if(e.target.id!=="contactForm")return;e.preventDefault();const f=e.target;if(!f.reportValidity())return;const d=new FormData(f),subject="[코어게이트글로벌 사업 문의] "+d.get("company"),body="회사명: "+d.get("company")+"\n담당자: "+d.get("name")+"\n이메일: "+d.get("email")+"\n분야: "+d.get("type")+"\n내용:\n"+d.get("message");location.href="mailto:zesia@coregateglobal.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)}
-id("siteHeader").innerHTML=head();id("siteFooter").innerHTML=foot();id("menuMobile").addEventListener("click",()=>{let nav=id("siteNav");nav.classList.toggle("open");id("menuMobile").setAttribute("aria-expanded",String(nav.classList.contains("open")))});document.addEventListener("click",clickDelegate);document.addEventListener("submit",submitDelegate);addEventListener("hashchange",render);addEventListener("scroll",scrollUpdate,{passive:true});addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});render();
+id("siteHeader").innerHTML=head();id("siteFooter").innerHTML=foot();id("menuMobile").addEventListener("click",()=>{let nav=id("siteNav");nav.classList.toggle("open");id("menuMobile").setAttribute("aria-expanded",String(nav.classList.contains("open")))});document.addEventListener("click",clickDelegate);document.addEventListener("submit",submitDelegate);addEventListener("hashchange",render);addEventListener("scroll",scrollUpdate,{passive:true});addEventListener("keydown",e=>{if(e.key==="Escape"){eventGalleryIndex=-1;closeModal();return}if(id("eventLightbox")){if(e.key==="ArrowLeft"){e.preventDefault();stepEventPhoto(-1)}if(e.key==="ArrowRight"){e.preventDefault();stepEventPhoto(1)}}});render();
 })();
