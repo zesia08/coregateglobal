@@ -108,8 +108,8 @@ const partnerRecords=[
 ];
 function partnerLogo(key,compact){
 const aria='role="img" aria-label="'+(partnerRecords.find(p=>p.key===key)?.name||"협력업체")+' 이름"';
-if(key==="fixup")return '<span class="partner-logo-real fixup"><img src="https://cdn.litt.ly/images/iyLPoQAJfnHUUYDVjwplIIxxOs510H6t?m=inside&s=1200x630" loading="lazy" alt="FIXUP 기업 공식 채널의 로고 이미지" referrerpolicy="no-referrer"><b>FIXUP</b></span>';
-if(key==="school")return '<span class="partner-logo-real school"><img src="https://cdn.imweb.me/upload/S20190828e4c12db7eeef0/96f797cc972f4.png" loading="lazy" alt="KPOP ART SCHOOL 홈페이지 로고" referrerpolicy="no-referrer"><b>KPOP ART SCHOOL</b></span>';
+if(key==="fixup")return '<span class="partner-logo-real fixup"><img src="https://cdn.litt.ly/images/iyLPoQAJfnHUUYDVjwplIIxxOs510H6t?m=inside&s=1200x630" loading="lazy" alt="FIXUP 기업 공식 채널의 로고 이미지" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b>FIXUP</b></span>';
+if(key==="school")return '<span class="partner-logo-real school"><img src="https://cdn.imweb.me/upload/S20190828e4c12db7eeef0/96f797cc972f4.png" loading="lazy" alt="KPOP ART SCHOOL 홈페이지 로고" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b>KPOP ART SCHOOL</b></span>';
 const logo={
 badboss:'<svg viewBox="0 0 450 136" '+aria+'><text x="225" y="77" fill="#1b2331" font-family="Impact,Arial Black,sans-serif" text-anchor="middle" font-size="68" font-weight="900" letter-spacing="0">BAD BOSS</text><text x="225" y="113" fill="#5a6170" font-family="Arial,sans-serif" font-size="19" letter-spacing="16" text-anchor="middle" font-weight="700">COMPANY</text></svg>',
 marinavi:'<svg viewBox="0 0 450 136" '+aria+'><path d="M26 72 Q47 53 68 68 T109 62 M26 86 Q47 67 68 82 T109 76" stroke="#2a7585" stroke-width="6" stroke-linecap="round" fill="none"/><text x="128" y="85" fill="#243f53" font-size="45" font-family="Arial,sans-serif" letter-spacing="3" font-weight="500">MARINAVI</text></svg>',
