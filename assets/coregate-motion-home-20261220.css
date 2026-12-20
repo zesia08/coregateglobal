@@ -629,3 +629,21 @@ background:transparent;border:0;border-radius:50%;cursor:pointer;
 .verified-subheading{font-size:13px;font-weight:750;letter-spacing:-.02em;margin:10px 0 18px;color:#50798b}
 .verified-subheading.second{margin-top:38px}
 @media(max-width:600px){.verified-public-wrap{padding:7px 0 15px}.verified-section-heading{gap:7px}.verified-section-heading h2{font-size:24px}.verified-section-heading>span{font-size:9px}.verified-subheading{font-size:12px}}
+
+/* CoreGate's official gold/navy emblem from the existing authentic transparent
+   horizontal logo. The wordmark next to the icon remains exactly as before. */
+.identity .brand-symbol{
+  display:block;position:relative;flex:0 0 62px;
+  width:62px;height:43px;overflow:hidden;
+  padding:0;border:0;border-radius:0;background:transparent;
+}
+.identity .brand-symbol img{
+  display:block;position:absolute;top:0;left:0;
+  height:43px;width:auto;max-width:none;
+  object-fit:initial;image-rendering:auto;
+}
+@media(max-width:520px){
+ .identity{gap:9px;font-size:clamp(11px,3.2vw,14px);letter-spacing:.14em}
+ .identity .brand-symbol{width:52px;height:37px;flex-basis:52px}
+ .identity .brand-symbol img{height:37px}
+}
