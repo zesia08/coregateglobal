@@ -99,12 +99,12 @@ function referenceDetail(key){if(key==="shanghai-event")return eventReferenceDet
    Official logo image is used where a recognizable official source is available.
    Other marks are crisp typographic nameplates, not redrawn trademark artwork. */
 const partnerRecords=[
-{key:"badboss",name:"BAD BOSS COMPANY",role:"K-POP 프로그램 · 심사 협력",kind:"PROGRAM",detail:"경연 프로그램 구성과 전문 심사 관련 협력",cluster:"운영 및 프로그램"},
-{key:"fixup",name:"FIXUP",role:"중국 현지 실행 · 참가자 모집",kind:"LOCAL OPERATIONS",detail:"중국 현장 운영, 참가자 모집 및 현지 실무 조율",cluster:"운영 및 프로그램"},
-{key:"school",name:"KPOP ART SCHOOL",role:"K-POP 교육 연계",kind:"EDUCATION",detail:"참가자 교육 및 한국 연계 프로그램 협의",cluster:"교육 협력"},
-{key:"marinavi",name:"MARINAVI",role:"K-뷰티 제품 협찬 · 체험",kind:"BEAUTY BRAND",detail:"행사와 연결된 제품 체험 및 참가자 사용 콘텐츠",cluster:"브랜드 협력"},
-{key:"inbody",name:"InBody",role:"헬스케어 브랜드 협력",kind:"HEALTHCARE",detail:"행사 참여 브랜드 및 체험·프로모션 협의",cluster:"브랜드 협력"},
-{key:"banilaco",name:"banila co.",role:"K-뷰티 제품 협력",kind:"BEAUTY BRAND",detail:"뷰티 제품 협찬과 현장 참여자 제품 경험 연계",cluster:"브랜드 협력"}
+{key:"badboss",name:"BAD BOSS COMPANY"},
+{key:"fixup",name:"FIXUP"},
+{key:"school",name:"KPOP ART SCHOOL"},
+{key:"marinavi",name:"MARINAVI"},
+{key:"inbody",name:"InBody"},
+{key:"banilaco",name:"BANILA CO"}
 ];
 function partnerLogo(key,compact){
 const aria='role="img" aria-label="'+(partnerRecords.find(p=>p.key===key)?.name||"협력업체")+' 이름"';
@@ -122,20 +122,19 @@ banilaco:'<svg viewBox="0 0 450 136" '+aria+'><text x="225" y="85" fill="#222632
 return logo[key]||'';
 }
 function partnerCard(p){
-return '<article class="partners-card"><div class="partners-card-logo">'+partnerLogo(p.key,false)+'</div>'+
-'<span class="partners-card-type">'+p.kind+'</span><h3>'+p.name+'</h3><strong>'+p.role+'</strong><p>'+p.detail+'</p></article>';
+return '<div class="partner-logo-only" role="listitem" aria-label="'+p.name+'"><div class="partner-logo-only-visual">'+partnerLogo(p.key,false)+'</div></div>';
 }
 function partnersReferenceDetail(){
-return '<div class="partners-page bigcontainer"><a href="#/reference" class="smallcap dark">← REFERENCE</a>'+
-'<header class="partners-hero"><span class="smallcap">K-POP NEXT STAGE / SHANGHAI</span><h1>협력업체 소개</h1>'+
-'<p>한중 문화행사에 필요한 공연 프로그램, 현장 운영, 교육 연계와 브랜드 참여를 각 분야의 협력으로 연결했습니다.</p>'+
-'<div class="partners-hero-meta"><span>PROGRAM</span><span>LOCAL OPERATION</span><span>EDUCATION</span><span>BRAND</span></div></header>'+
-'<div class="partners-showcase">'+partnerRecords.map(partnerCard).join('')+'</div>'+
-'<div class="partners-bottom"><div><span class="smallcap">COLLABORATION STRUCTURE</span><h2>역할별 협업을 통해<br>현장을 운영합니다.</h2></div><p>행사 기획·심사, 중국 현장 실행, 참가자 교육 및 브랜드 체험은 서로 다른 업무입니다. 프로젝트별 참여 범위는 실제 협의 내용에 따라 구분합니다. 학교와 브랜드의 CI는 각 권리자에게 귀속됩니다.</p></div>'+
-'<div class="partners-event-link"><div><span>RELATED PROJECT</span><h3>K-POP NEXT STAGE · SHANGHAI</h3><p>행사 하이라이트 영상과 실제 현장 사진 30장을 확인해 보세요.</p></div><a href="#/reference/shanghai-event">행사 현장 보기 ↗</a></div>'+
-'<p class="partners-legal">공개된 브랜드 로고 이미지가 확인되는 업체는 원본 이미지로 표시하고, 공식 CI를 확인하지 못한 회사는 문자형 워드마크로 표시했습니다. 로고의 사용 권한과 최신 CI 파일은 각 권리자 확인이 필요합니다. 로고 노출이 상시 제휴 또는 공식 인증을 의미하지는 않습니다.</p>'+
-'<a href="#/reference" class="back">← 목록으로 돌아가기</a></div>';
+return '<div class="partner-logos-page bigcontainer">'+
+'<a href="#/reference" class="smallcap dark">← REFERENCE</a>'+
+'<header class="partner-logos-heading"><span class="smallcap">COREGATE GLOBAL / PARTNERS</span>'+
+'<h1>협력업체 소개</h1></header>'+
+'<div class="partner-logo-wall" role="list" aria-label="협력 브랜드 로고">'+
+partnerRecords.map(partnerCard).join('')+'</div>'+
+'<a href="#/reference" class="back">← 목록으로 돌아가기</a>'+
+'</div>';
 }
+
 function creatorReferenceDetail(){
 const flows=[
 ["01","크리에이터 협의","타깃 시청자·계정 성격·콘텐츠 방향 검토"],
