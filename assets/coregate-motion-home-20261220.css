@@ -572,3 +572,28 @@ background:transparent;border:0;border-radius:50%;cursor:pointer;
 @media(max-width:1180px){.brand-wall-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.brand-wall-item{min-height:104px}.brand-wall-word strong{font-size:17px}.brand-wall-word small{font-size:9px}}
 @media(max-width:760px){.brand-wall-stage{padding:52px 0 58px}.brand-wall-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 3px}.brand-wall-item{min-height:100px;padding:19px 6px}.brand-wall-word strong{font-size:16px}.brand-wall-word small{font-size:8px}.brand-wall-kqmc strong{font-size:25px}.brand-wall-type-serif strong{font-size:21px}.brand-wall-spicybox strong{font-size:17px}.brand-wall-inbody strong{font-size:18px}.brand-wall-futurelab strong,.brand-wall-shanghaiassoc strong,.brand-wall-koreaarts strong{font-size:12px}}
 @media(max-width:460px){.brand-wall-title{padding:31px 0}.brand-wall-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-wall-item{min-height:96px;padding:16px 7px}.brand-wall-word strong{font-size:16px}.brand-wall-word small{font-size:8px}.brand-wall-icon{width:27px;flex-basis:27px}.brand-wall-stage{padding:34px 0 44px}.brand-wall-preview .brand-wall-item{min-height:0}.brand-wall-preview .brand-wall-word strong{font-size:4px!important}.brand-wall-preview .brand-wall-icon{display:none}}
+
+/* Real logo artwork from provided source files; untouched lettering and shapes. */
+.exact-partners-page{background:#fff;overflow:hidden}
+.exact-partners-header{padding:57px 0 58px}
+.exact-partners-back{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#658b9a;margin-bottom:40px;border-bottom:1px solid #a5ccd3;padding-bottom:7px}
+.exact-partners-header>span{display:block;color:#728f9a;letter-spacing:.14em;font-size:11px;font-weight:800}
+.exact-partners-header h1{margin-top:16px;font-size:clamp(40px,4.6vw,64px);line-height:1.13;letter-spacing:-.058em;font-weight:850;color:#20313c}
+.exact-partners-zone{padding:65px 0 77px}
+.exact-partners-event{background:radial-gradient(ellipse at 48% 30%,#252650 0%,#12163a 46%,#080c2b 100%);color:#fff}
+.exact-partners-company{background:#f8fafb;padding:72px 0 90px;color:#355568}
+.exact-partners-kicker{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:800;letter-spacing:.12em;font-size:10px;margin-bottom:29px}
+.exact-partners-event .exact-partners-kicker{color:#e1e6f8}
+.exact-partners-company .exact-partners-kicker{color:#5c8391}
+.exact-logo-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+.exact-logo-tile{display:flex;align-items:center;justify-content:center;aspect-ratio:1.8/1;min-width:0;min-height:0;overflow:hidden;border-radius:3px}
+.exact-partners-event .exact-logo-tile{padding:6px 7px;background:rgba(255,255,255,.03);border:1px solid rgba(248,249,255,.11)}
+.exact-partners-company .exact-logo-tile{padding:11px;background:#fff;border:1px solid #e2e9eb;box-shadow:0 3px 13px #1d526306}
+.exact-logo-img{display:block;width:100%;height:100%;background-repeat:no-repeat;background-position:center;background-size:contain}
+.exact-partners-bottom{padding:43px 0 98px}
+.exact-logos-preview{background:linear-gradient(120deg,#242650,#0a0e2b)!important;padding:16px!important}
+.exact-logo-preview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;height:100%}
+.exact-logo-preview-grid .exact-logo-tile{padding:3px;border:1px solid #ffffff18;aspect-ratio:1.9/1}
+@media(max-width:1100px){.exact-logo-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:820px){.exact-logo-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.exact-partners-zone{padding:49px 0 62px}}
+@media(max-width:560px){.exact-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.exact-partners-header{padding:34px 0 45px}.exact-partners-header h1{font-size:41px}.exact-partners-zone{padding:34px 0 52px}.exact-partners-kicker{font-size:9px;letter-spacing:.07em;flex-wrap:wrap}.exact-partners-event .exact-logo-tile{padding:5px}.exact-partners-company .exact-logo-tile{padding:7px}}
