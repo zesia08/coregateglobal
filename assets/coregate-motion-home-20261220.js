@@ -12,10 +12,10 @@ const routeLink=(x)=>'#/'+x;
 const references=[
 {key:"shanghai-event",kind:"culture",title:"K-POP NEXT STAGE · SHANGHAI",small:"CULTURE / LIVE",img:"stage",alt:"상하이 K-POP 행사 실제 무대",second:"performance",body:"상하이 문화행사에서 K-POP 참가 프로그램, 무대 관련 운영, 브랜드 협찬 업무에 참여한 사례를 사진과 함께 기록했습니다."},
 {key:"china-market",kind:"trade",title:"한중 소비재 협력 현장",small:"DISTRIBUTION / CHINA",img:"qingdao",alt:"중국 현지 소비재 상담",second:"logistics",body:"중국 현지 소비재 시장 협의와 후속 유통 검토 과정에서 참여한 업무 범위를 소개합니다. 계약·매출 성과는 별도로 확인해야 합니다."},
-{key:"creator",kind:"creator",title:"중국 크리에이터 협업",small:"CONTENT / CREATOR",img:"creator",alt:"중국 크리에이터 관련 현장",second:"creator2",body:"제품 표현과 콘텐츠 제작 범위, 플랫폼 운영 조건을 중국 현지 크리에이터·운영팀과 협의한 기록입니다."},
+{key:"creator",kind:"creator",title:"중국 크리에이터 협업",small:"CONTENT / CREATOR · LIVE",img:"creator",alt:"중국 크리에이터 관련 현장",second:"live",body:"중국 크리에이터와 숏폼·라이브커머스 콘텐츠 기획, 제품 소개 방식, 현지 플랫폼 운영 및 방송 전후 업무를 함께 검토합니다."},
 {key:"education",kind:"education",title:"중국 플랫폼 실무 교육",small:"EDUCATION / TRAINING",img:"education",alt:"중국 플랫폼 교육 현장",second:"education3",body:"중국 플랫폼 운영과 콘텐츠 제작을 이해하도록 돕는 실무 교육 프로그램 관련 기록입니다."},
 {key:"beauty",kind:"beauty",title:"상하이 K뷰티 체험매장",small:"BEAUTY / PLANNING",img:"shop",alt:"상하이 K뷰티 체험매장 기획",second:"brand",body:"한국 화장품을 직접 체험할 수 있는 공간으로 구상 중인 프로젝트입니다. 아직 매장 운영이나 입점 조건이 확정되지 않았습니다."},
-{key:"live",kind:"live",title:"라이브커머스 현장 협력",small:"LIVE / COMMERCE",img:"live",alt:"라이브커머스 촬영 협업",second:"sale",body:"상품 소개 방식부터 방송 진행과 사후 주문 처리까지 협의하는 현장 운영 업무를 설명합니다."}
+{key:"partners",kind:"partner",title:"협력업체 소개",small:"K-POP / BUSINESS PARTNERS",img:"brand",alt:"K-POP NEXT STAGE 협력업체 로고 모음",second:"stage",body:"2026 상하이 K-POP NEXT STAGE 행사 자료를 바탕으로 운영·교육·브랜드 협력에 참여한 업체들을 소개합니다."}
 ];
 const cityList=[["SEOUL","브랜드·수출 기획","seoul"],["SHANGHAI","현지 유통·커머스","commerce"],["QINGDAO · LINYI","바이어·물류 협력","logistics"]];
 const cityProfiles={
@@ -90,9 +90,73 @@ const benefits='<section class="offer-section"><div class="bigcontainer"><div cl
 const platform='<section class="platforms bigcontainer"><div class="platforms-grid"><div class="fade-rise"><div class="brandlogos">'+["DOUYIN","XIAOHONGSHU","TIKTOK","K-COMMERCE","K-POP","MCN","B2B","BRAND","LIVE","EDUCATION","SHANGHAI","GLOBAL","STORE","SOCIAL","CREATOR","EXPORT"].map(t=>'<span>'+t+'</span>').join('')+'</div></div><div class="fade-rise"><span class="smallcap">BRAND · CONTENT · COMMERCE</span><h2>브랜드, 크리에이터, 유통과<br>현지 운영을 연결합니다.</h2><p>제품을 알리는 콘텐츠와 실제 판매 업무가 함께 진행되도록 검토합니다. 모든 채널이 동일하게 가능한 것은 아닙니다.</p>'+btn("수행 프로젝트 보기","reference")+'</div></div></section>';
 return hero+cities+roadmap+panels+benefits+platform+'<section class="section-pad bigcontainer"><div class="platforms-grid"><div class="fade-rise"><img src="'+BASE+a.education+'" alt="실무 교육 강의 현장" style="width:100%;height:490px;object-fit:contain"></div><div class="fade-rise"><span class="smallcap">PRACTICAL TRAINING</span><h2 class="h2" style="margin:18px 0">도우인·숏폼 실무를<br>실제로 연습하는 교육</h2><p class="copy">교육 대상과 시간에 맞춰 강의, 제작 실습, 피드백을 구성합니다.</p>'+btn("교육 안내","service/education")+'</div></div></section><section class="bigcontainer" style="padding:30px 0 100px"><h2 class="h2 fade-rise" style="margin-bottom:40px">현장에서 진행한 프로젝트</h2><div class="ref-grid">'+references.slice(0,3).map(r=>refCard(r)).join('')+'</div></section>';
 }
-function refCard(r){return '<button class="ref-tile" type="button" data-ref="'+r.key+'"><figure>'+photo(r.img,r.alt,r.key==="beauty"?"contain":"")+'</figure><h3>'+r.title+'</h3><p>'+r.small+'</p></button>'}
-function reference(){return '<div class="reference-hero bigcontainer"><h1>REFERENCE</h1><p class="ref-sub">코어게이트글로벌이 진행하거나 준비 중인 프로젝트 기록입니다.</p><div class="filterbar"><button type="button" class="sel" data-filter="all">ALL</button><button type="button" data-filter="culture">CULTURE</button><button type="button" data-filter="trade">DISTRIBUTION</button><button type="button" data-filter="creator">CREATOR</button><button type="button" data-filter="education">EDUCATION</button><button type="button" data-filter="beauty">BEAUTY</button><button type="button" data-filter="live">LIVE</button></div></div><div class="bigcontainer" style="padding-bottom:120px"><div class="ref-grid" id="referenceGrid">'+references.map(refCard).join('')+'</div></div>'}
-function referenceDetail(key){if(key==="shanghai-event")return eventReferenceDetail();const r=references.find(x=>x.key===key);if(!r)return reference();return '<div class="ref-detail bigcontainer"><a href="#/reference" class="smallcap dark">← REFERENCE</a><p class="smallcap" style="margin-top:65px">'+r.small+'</p><h2 style="font-size:clamp(28px,3.7vw,56px);margin-top:17px">'+r.title+'</h2><p style="color:#65757b;max-width:730px;margin:20px 0 55px">'+r.body+'</p><div class="grid"><div>'+photo(r.img,r.alt,r.key==="beauty"?"contain":"")+'</div><div>'+photo(r.second,r.title+" 관련 이미지","contain")+'</div></div><p class="copy" style="margin-top:30px">실제 수행 범위와 확정 여부를 구분하여 표시합니다.</p><a class="back" href="#/reference">← 목록으로 돌아가기</a></div>'}
+function refCard(r){if(r.key==="partners")return '<button class="ref-tile partners-ref-tile" type="button" data-ref="partners"><figure class="partner-preview">'+["badboss","fixup","school","marinavi","inbody","banilaco"].map(key=>'<span class="partner-preview-logo">'+partnerLogo(key,true)+'</span>').join('')+'</figure><h3>'+r.title+'</h3><p>'+r.small+'</p></button>';return '<button class="ref-tile" type="button" data-ref="'+r.key+'"><figure>'+photo(r.img,r.alt,r.key==="beauty"?"contain":"")+'</figure><h3>'+r.title+'</h3><p>'+r.small+'</p></button>'}
+function reference(){return '<div class="reference-hero bigcontainer"><h1>REFERENCE</h1><p class="ref-sub">코어게이트글로벌이 진행하거나 준비 중인 프로젝트 기록입니다.</p><div class="filterbar"><button type="button" class="sel" data-filter="all">ALL</button><button type="button" data-filter="culture">CULTURE</button><button type="button" data-filter="trade">DISTRIBUTION</button><button type="button" data-filter="creator">CREATOR</button><button type="button" data-filter="education">EDUCATION</button><button type="button" data-filter="beauty">BEAUTY</button><button type="button" data-filter="partner">PARTNERS</button></div></div><div class="bigcontainer" style="padding-bottom:120px"><div class="ref-grid" id="referenceGrid">'+references.map(refCard).join('')+'</div></div>'}
+function referenceDetail(key){if(key==="shanghai-event")return eventReferenceDetail();if(key==="creator")return creatorReferenceDetail();if(key==="partners")return partnersReferenceDetail();const r=references.find(x=>x.key===key);if(!r)return reference();return '<div class="ref-detail bigcontainer"><a href="#/reference" class="smallcap dark">← REFERENCE</a><p class="smallcap" style="margin-top:65px">'+r.small+'</p><h2 style="font-size:clamp(28px,3.7vw,56px);margin-top:17px">'+r.title+'</h2><p style="color:#65757b;max-width:730px;margin:20px 0 55px">'+r.body+'</p><div class="grid"><div>'+photo(r.img,r.alt,r.key==="beauty"?"contain":"")+'</div><div>'+photo(r.second,r.title+" 관련 이미지","contain")+'</div></div><p class="copy" style="margin-top:30px">실제 수행 범위와 확정 여부를 구분하여 표시합니다.</p><a class="back" href="#/reference">← 목록으로 돌아가기</a></div>'}
+
+
+/* Company spellings and participation areas are from the shared event program.
+   Official logo image is used where a recognizable official source is available.
+   Other marks are crisp typographic nameplates, not redrawn trademark artwork. */
+const partnerRecords=[
+{key:"badboss",name:"BAD BOSS COMPANY",role:"K-POP 프로그램 · 심사 협력",kind:"PROGRAM",detail:"경연 프로그램 구성과 전문 심사 관련 협력",cluster:"운영 및 프로그램"},
+{key:"fixup",name:"FIXUP",role:"중국 현지 실행 · 참가자 모집",kind:"LOCAL OPERATIONS",detail:"중국 현장 운영, 참가자 모집 및 현지 실무 조율",cluster:"운영 및 프로그램"},
+{key:"school",name:"KPOP ART SCHOOL",role:"K-POP 교육 연계",kind:"EDUCATION",detail:"참가자 교육 및 한국 연계 프로그램 협의",cluster:"교육 협력"},
+{key:"marinavi",name:"MARINAVI",role:"K-뷰티 제품 협찬 · 체험",kind:"BEAUTY BRAND",detail:"행사와 연결된 제품 체험 및 참가자 사용 콘텐츠",cluster:"브랜드 협력"},
+{key:"inbody",name:"InBody",role:"헬스케어 브랜드 협력",kind:"HEALTHCARE",detail:"행사 참여 브랜드 및 체험·프로모션 협의",cluster:"브랜드 협력"},
+{key:"banilaco",name:"banila co.",role:"K-뷰티 제품 협력",kind:"BEAUTY BRAND",detail:"뷰티 제품 협찬과 현장 참여자 제품 경험 연계",cluster:"브랜드 협력"}
+];
+function partnerLogo(key,compact){
+const aria='role="img" aria-label="'+(partnerRecords.find(p=>p.key===key)?.name||"협력업체")+' 이름"';
+if(key==="fixup")return '<span class="partner-logo-real fixup"><img src="https://cdn.litt.ly/images/iyLPoQAJfnHUUYDVjwplIIxxOs510H6t?m=inside&s=1200x630" loading="lazy" alt="FIXUP 기업 공식 채널의 로고 이미지" referrerpolicy="no-referrer"><b>FIXUP</b></span>';
+if(key==="school")return '<span class="partner-logo-real school"><img src="https://cdn.imweb.me/upload/S20190828e4c12db7eeef0/96f797cc972f4.png" loading="lazy" alt="KPOP ART SCHOOL 홈페이지 로고" referrerpolicy="no-referrer"><b>KPOP ART SCHOOL</b></span>';
+const logo={
+badboss:'<svg viewBox="0 0 450 136" '+aria+'><text x="225" y="77" fill="#1b2331" font-family="Impact,Arial Black,sans-serif" text-anchor="middle" font-size="68" font-weight="900" letter-spacing="0">BAD BOSS</text><text x="225" y="113" fill="#5a6170" font-family="Arial,sans-serif" font-size="19" letter-spacing="16" text-anchor="middle" font-weight="700">COMPANY</text></svg>',
+marinavi:'<svg viewBox="0 0 450 136" '+aria+'><path d="M26 72 Q47 53 68 68 T109 62 M26 86 Q47 67 68 82 T109 76" stroke="#2a7585" stroke-width="6" stroke-linecap="round" fill="none"/><text x="128" y="85" fill="#243f53" font-size="45" font-family="Arial,sans-serif" letter-spacing="3" font-weight="500">MARINAVI</text></svg>',
+inbody:'<svg viewBox="0 0 450 136" '+aria+'><text x="225" y="90" fill="#971B2F" font-size="83" font-family="Arial,sans-serif" font-weight="750" letter-spacing="-4.5" text-anchor="middle">InBody</text></svg>',
+banilaco:'<svg viewBox="0 0 450 136" '+aria+'><text x="225" y="85" fill="#222632" font-size="68" font-family="Arial,sans-serif" font-weight="600" letter-spacing="-3" text-anchor="middle">banila co.</text></svg>'
+};
+return logo[key]||'';
+}
+function partnerCard(p){
+return '<article class="partners-card"><div class="partners-card-logo">'+partnerLogo(p.key,false)+'</div>'+
+'<span class="partners-card-type">'+p.kind+'</span><h3>'+p.name+'</h3><strong>'+p.role+'</strong><p>'+p.detail+'</p></article>';
+}
+function partnersReferenceDetail(){
+return '<div class="partners-page bigcontainer"><a href="#/reference" class="smallcap dark">← REFERENCE</a>'+
+'<header class="partners-hero"><span class="smallcap">K-POP NEXT STAGE / SHANGHAI</span><h1>협력업체 소개</h1>'+
+'<p>한중 문화행사에 필요한 공연 프로그램, 현장 운영, 교육 연계와 브랜드 참여를 각 분야의 협력으로 연결했습니다.</p>'+
+'<div class="partners-hero-meta"><span>PROGRAM</span><span>LOCAL OPERATION</span><span>EDUCATION</span><span>BRAND</span></div></header>'+
+'<div class="partners-showcase">'+partnerRecords.map(partnerCard).join('')+'</div>'+
+'<div class="partners-bottom"><div><span class="smallcap">COLLABORATION STRUCTURE</span><h2>역할별 협업을 통해<br>현장을 운영합니다.</h2></div><p>행사 기획·심사, 중국 현장 실행, 참가자 교육 및 브랜드 체험은 서로 다른 업무입니다. 프로젝트별 참여 범위는 실제 협의 내용에 따라 구분합니다. 학교와 브랜드의 CI는 각 권리자에게 귀속됩니다.</p></div>'+
+'<div class="partners-event-link"><div><span>RELATED PROJECT</span><h3>K-POP NEXT STAGE · SHANGHAI</h3><p>행사 하이라이트 영상과 실제 현장 사진 30장을 확인해 보세요.</p></div><a href="#/reference/shanghai-event">행사 현장 보기 ↗</a></div>'+
+'<p class="partners-legal">이미지로 확인 가능한 공식 로고는 해당 공식 채널의 원본을 사용했습니다. 공식 로고 파일 확보가 필요한 회사는 선명한 문자형 워드마크로 표시했으며, 별도 CI 원본이 확인되면 교체할 수 있습니다. 로고 노출이 상시 제휴 또는 공식 인증을 의미하지는 않습니다.</p>'+
+'<a href="#/reference" class="back">← 목록으로 돌아가기</a></div>';
+}
+function creatorReferenceDetail(){
+const flows=[
+["01","크리에이터 협의","타깃 시청자·계정 성격·콘텐츠 방향 검토"],
+["02","콘텐츠 기획","상품 사용 장면, 광고 표현, 촬영 일정 및 게시 조건 정리"],
+["03","라이브커머스 운영","상품 선정, 방송 구성, 설명 시나리오, 판매 링크 및 방송 일정 협의"],
+["04","사후 운영","게시 결과 확인, 문의·주문·정산과 후속 콘텐츠 개선점 검토"]
+];
+const items=[
+["숏폼·콘텐츠 제작","도우인(抖音)·샤오홍슈(小红书) 등 플랫폼 성격에 맞는 촬영·편집·게시 계획"],
+["크리에이터 협업","크리에이터 선별, 제품 시딩, 촬영 범위, 콘텐츠 사용권 및 정산 조건"],
+["현지 라이브커머스","제품 설명, 호스트 구성, 플랫폼 판매 링크, 방송 전후 CS·정산 역할 협의"],
+["성과와 리스크 검토","조회·도달·반응과 주문 전환 지표를 분리해서 확인하고 개선 방향 제안"]
+];
+return '<div class="creator-case bigcontainer"><a class="smallcap dark" href="#/reference">← REFERENCE</a>'+
+'<header class="creator-case-hero"><div><span class="smallcap">CHINA / CREATOR · SHORTFORM · LIVE COMMERCE</span>'+
+'<h1>중국 크리에이터<br>협업</h1><p>현지 콘텐츠 제작부터 라이브커머스 방송, 판매 전후의 운영 조건까지 한 흐름으로 설계합니다.</p>'+
+'<div class="creator-case-pills"><span>抖音 DOUYIN</span><span>小红书 REDNOTE</span><span>SHORTFORM</span><span>LIVE COMMERCE</span></div></div>'+
+'<div class="creator-case-photo">'+photo("creator","중국 크리에이터 및 현지 콘텐츠 협업 현장")+'</div></header>'+
+'<section class="creator-work"><div><span class="smallcap">WORK AREAS</span><h2>콘텐츠와 판매 운영을<br>분리하지 않습니다.</h2></div><div class="creator-work-grid">'+items.map((v,i)=>'<article><span>0'+(i+1)+'</span><h3>'+v[0]+'</h3><p>'+v[1]+'</p></article>').join('')+'</div></section>'+
+'<section class="creator-case-media"><figure>'+photo("live","중국 현지 라이브커머스 진행 이미지")+'<figcaption>라이브커머스 방송 구성과 호스트·제품 설명 협의</figcaption></figure><figure>'+photo("sale","중국 라이브커머스 상품 소개 및 판매 운영 이미지")+'<figcaption>제품 소개·링크·주문 관리의 운영 흐름</figcaption></figure></section>'+
+'<section class="creator-process"><div><span class="smallcap">EXECUTION FLOW</span><h2>실무 진행 단계</h2><p>프로젝트의 사업 목적과 플랫폼 정책에 따라 실행 범위를 정합니다.</p></div><div class="creator-process-grid">'+flows.map(f=>'<article><span>'+f[0]+'</span><h3>'+f[1]+'</h3><p>'+f[2]+'</p></article>').join('')+'</div></section>'+
+'<div class="creator-case-foot"><p>플랫폼 입점 여부, 광고 표시·제품 인증, 출연·영상 사용권과 판매 성과는 개별 확인이 필요합니다. 모든 플랫폼에서 동일한 기능과 전환 성과를 보장하지 않습니다.</p><a href="#/contact">중국 크리에이터·라이브커머스 협업 문의 ↗</a></div>'+
+'<a href="#/reference" class="back">← 목록으로 돌아가기</a></div>';
+}
 
 /* Shared 2026 Shanghai K-POP event archive: 30 distinct on-site photographs. */
 const eventGalleryDarkPhotos=new Set(["archive/audience-10.webp","archive/audience-11.webp","archive/audience-12.webp","archive/audience-04.webp","archive/people-01.webp","archive/stage-02.webp","archive/stage-07.webp"]);
