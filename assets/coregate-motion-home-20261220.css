@@ -397,3 +397,26 @@ background:transparent;border:0;border-radius:50%;cursor:pointer;
 .event-film-scroll{appearance:none;background:transparent;border:0;border-bottom:1px solid #ecf6f79c;padding:0 0 7px;cursor:pointer;text-align:left}
 .event-film-scroll:focus-visible{outline:2px solid #fff;outline-offset:4px}
 #eventGallery{scroll-margin-top:calc(var(--head,75px) + 15px)}
+
+/* Natural, brighter on-screen grading for the existing 30 event images.
+   Low-light images receive additional shadow lift; original archives are unchanged. */
+.event-gallery-item .event-graded-photo,
+.event-lightbox-dialog .event-graded-photo{
+ filter:brightness(1.10) contrast(.96) saturate(1.07);
+}
+.event-gallery-item .event-graded-photo.event-photo-lowlight,
+.event-lightbox-dialog .event-graded-photo.event-photo-lowlight{
+ filter:brightness(1.29) contrast(.90) saturate(1.10);
+}
+.event-gallery-item:hover .event-graded-photo:not(.event-photo-lowlight),
+.event-gallery-item:focus-visible .event-graded-photo:not(.event-photo-lowlight){
+ filter:brightness(1.13) contrast(.98) saturate(1.09);
+}
+.event-gallery-item:hover .event-graded-photo.event-photo-lowlight,
+.event-gallery-item:focus-visible .event-graded-photo.event-photo-lowlight{
+ filter:brightness(1.33) contrast(.92) saturate(1.12);
+}
+/* All form factors now request the original FULL HD stream. */
+.event-film video{image-rendering:auto}
+.event-video-quality{display:inline-flex;align-items:center;color:#f4f8f9;font-size:10px;font-weight:800;letter-spacing:.14em;padding:0 12px;background:#183a4a99;border:1px solid #ffffff52;border-radius:3px;backdrop-filter:blur(8px);min-height:42px}
+@media(max-width:540px){.event-film-controls{flex-wrap:wrap}.event-video-quality{order:-1;width:100%;min-height:20px;justify-content:center;background:transparent;border:0;text-shadow:0 1px 8px #000b}}

@@ -95,6 +95,7 @@ function reference(){return '<div class="reference-hero bigcontainer"><h1>REFERE
 function referenceDetail(key){if(key==="shanghai-event")return eventReferenceDetail();const r=references.find(x=>x.key===key);if(!r)return reference();return '<div class="ref-detail bigcontainer"><a href="#/reference" class="smallcap dark">← REFERENCE</a><p class="smallcap" style="margin-top:65px">'+r.small+'</p><h2 style="font-size:clamp(28px,3.7vw,56px);margin-top:17px">'+r.title+'</h2><p style="color:#65757b;max-width:730px;margin:20px 0 55px">'+r.body+'</p><div class="grid"><div>'+photo(r.img,r.alt,r.key==="beauty"?"contain":"")+'</div><div>'+photo(r.second,r.title+" 관련 이미지","contain")+'</div></div><p class="copy" style="margin-top:30px">실제 수행 범위와 확정 여부를 구분하여 표시합니다.</p><a class="back" href="#/reference">← 목록으로 돌아가기</a></div>'}
 
 /* Shared 2026 Shanghai K-POP event archive: 30 distinct on-site photographs. */
+const eventGalleryDarkPhotos=new Set(["archive/audience-10.webp","archive/audience-11.webp","archive/audience-12.webp","archive/audience-04.webp","archive/people-01.webp","archive/stage-02.webp","archive/stage-07.webp"]);
 const eventGalleryPhotos=["archive/audience-05.webp","archive/audience-09.webp","archive/audience-08.webp","archive/people-02.webp","archive/audience-01.webp","archive/audience-10.webp","archive/audience-03.webp","archive/people-12.webp","archive/audience-07.webp","archive/people-03.webp","archive/audience-06.webp","archive/people-01.webp","archive/audience-04.webp","archive/people-04.webp","archive/audience-11.webp","archive/people-05.webp","archive/audience-02.webp","archive/people-07.webp","archive/audience-12.webp","archive/people-08.webp","archive/people-09.webp","archive/people-10.webp","archive/stage-01.webp","archive/stage-02.webp","archive/stage-03.webp","archive/stage-04.webp","archive/stage-05.webp","archive/stage-07.webp","archive/stage-09.webp","archive/stage-11.webp"];
 const eventGalleryLabels=eventGalleryPhotos.map((file,i)=>{
 const category=file.includes("audience-")?"관람객·현장 전경":file.includes("people-")?"참가자·행사 현장":"K-POP 무대";
@@ -103,19 +104,19 @@ return "상하이 K-POP 행사 "+category+" 사진 "+String(i+1).padStart(2,"0")
 let eventGalleryIndex=-1;
 function eventReferenceDetail(){
 const gallery=eventGalleryPhotos.map((file,i)=>'<button type="button" class="event-gallery-item'+(i%9===0?" wide":"")+'" data-event-photo="'+i+'" aria-label="'+eventGalleryLabels[i]+' 확대 보기">'+
-'<img src="/assets/cg-img/'+file+'" alt="'+eventGalleryLabels[i]+'" loading="'+(i<5?"eager":"lazy")+'" decoding="async">'+
+'<img class="event-graded-photo'+(eventGalleryDarkPhotos.has(file)?' event-photo-lowlight':'')+'" src="/assets/cg-img/'+file+'" alt="'+eventGalleryLabels[i]+'" loading="'+(i<5?"eager":"lazy")+'" decoding="async">'+
 '<span class="event-photo-number">'+String(i+1).padStart(2,"0")+' / 30</span></button>').join("");
 return '<div class="event-page">'+
 '<section class="event-film" aria-label="상하이 K-POP NEXT STAGE 행사 하이라이트 영상">'+
-'<video id="eventFilm" autoplay muted loop playsinline preload="metadata" poster="/assets/cg-img/archive/audience-09.webp" aria-label="2026 상하이 K-POP NEXT STAGE 행사 하이라이트 영상">'+
-'<source src="/assets/cg-video/event-highlight-01.mp4" media="(max-width:700px)" type="video/mp4">'+
-'<source src="/assets/cg-video/event-highlight-01-1080p.mp4" type="video/mp4">'+
+'<video id="eventFilm" autoplay muted loop playsinline preload="auto" poster="/assets/cg-img/archive/audience-09.webp" aria-label="2026 상하이 K-POP NEXT STAGE 행사 하이라이트 영상">'+
+'<source src="/assets/cg-video/event-highlight-01-1080p.mp4?v=fullhd-20261220" type="video/mp4">'+
 '동영상을 지원하지 않는 브라우저입니다. 아래 행사 사진을 확인해 주세요.</video>'+
 '<div class="event-film-shade" aria-hidden="true"></div>'+
 '<div class="event-film-content"><span class="event-eyebrow">COREGATE GLOBAL / PROJECT ARCHIVE</span>'+
 '<h1>K-POP NEXT STAGE <span>SHANGHAI</span></h1>'+
 '<p>2026 상하이 문화행사 현장 기록</p></div>'+
 '<div class="event-film-controls">'+
+'<span class="event-video-quality" title="기존 행사 원본 Full HD 영상">FULL HD · 1080P</span>'+
 '<button type="button" data-event-play aria-label="영상 재생 또는 일시정지">일시정지 Ⅱ</button>'+
 '<button type="button" data-event-sound aria-label="영상 소리 켜기 또는 끄기">소리 켜기 ♫</button>'+
 '</div>'+
@@ -154,7 +155,7 @@ const layer=id("modalLayer");if(!layer)return;
 layer.innerHTML='<div class="event-lightbox" id="eventLightbox" role="presentation" data-photo-dismiss>'+
 '<div class="event-lightbox-dialog" role="dialog" aria-modal="true" aria-label="행사 사진 확대 보기">'+
 '<div class="event-lightbox-top"><span>SHANGHAI / PHOTO '+String(i+1).padStart(2,"0")+' OF 30</span><button type="button" data-photo-close aria-label="사진 확대 닫기">✕</button></div>'+
-'<figure><img src="/assets/cg-img/'+eventGalleryPhotos[i]+'" alt="'+eventGalleryLabels[i]+'"></figure>'+
+'<figure><img class="event-graded-photo'+(eventGalleryDarkPhotos.has(eventGalleryPhotos[i])?' event-photo-lowlight':'')+'" src="/assets/cg-img/'+eventGalleryPhotos[i]+'" alt="'+eventGalleryLabels[i]+'"></figure>'+
 '<div class="event-lightbox-actions"><button type="button" data-photo-prev aria-label="이전 사진">← 이전 사진</button>'+
 '<span>'+eventGalleryLabels[i]+'</span><button type="button" data-photo-next aria-label="다음 사진">다음 사진 →</button></div>'+
 '</div></div>';
