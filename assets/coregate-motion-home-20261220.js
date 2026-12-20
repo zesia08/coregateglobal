@@ -201,7 +201,7 @@ return '<div class="event-page">'+
 '<div class="event-film-shade" aria-hidden="true"></div>'+
 '<div class="event-film-content"><span class="event-eyebrow">COREGATE GLOBAL / PROJECT ARCHIVE</span>'+
 '<h1>K-POP NEXT STAGE <span>SHANGHAI</span></h1>'+
-'<p>2026 상하이 문화행사 현장 기록</p></div>'+
+'</div>'+
 '<div class="event-film-controls">'+
 '<span class="event-video-quality" title="기존 행사 원본 Full HD 영상">FULL HD · 1080P</span>'+
 '<button type="button" data-event-play aria-label="영상 재생 또는 일시정지">일시정지 Ⅱ</button>'+
@@ -209,13 +209,8 @@ return '<div class="event-page">'+
 '</div>'+
 '<button type="button" class="event-film-scroll" data-event-scroll>현장 사진 보기 ↓</button>'+
 '</section>'+
-'<section class="event-intro bigcontainer">'+
-'<div><a class="smallcap dark" href="#/reference">← REFERENCE</a><p class="event-intro-kicker">CULTURE / LIVE / SHANGHAI</p><h2>현장의 열기와<br>무대의 순간들</h2></div>'+
-'<div><p>상하이 문화행사에서 진행된 K-POP 참가 프로그램, 무대 운영 및 브랜드 협찬 관련 현장 모습을 기록했습니다.</p>'+
-'<p>실제 행사 사진과 기존 하이라이트 영상으로 현장 분위기를 확인할 수 있습니다.</p>'+
-'<span class="event-intro-label">EVENT RECORD · 30 PHOTOS</span></div></section>'+
 '<section id="eventGallery" class="event-gallery-section bigcontainer" aria-labelledby="eventGalleryHeading">'+
-'<div class="event-gallery-heading"><div><span class="smallcap dark">PHOTO ARCHIVE / SHANGHAI</span><h2 id="eventGalleryHeading">현장 사진 <em>30</em></h2></div><p>사진을 선택하면 큰 화면으로 볼 수 있습니다.</p></div>'+
+'<div class="event-gallery-heading"><div><span class="smallcap dark">PHOTO ARCHIVE / SHANGHAI</span><h2 id="eventGalleryHeading">현장 사진 <em>30</em></h2></div></div>'+
 '<div class="event-gallery-grid">'+gallery+'</div>'+
 '<div class="event-gallery-note">'+
 '<a href="#/reference" class="back">← 전체 프로젝트로 돌아가기</a></div></section></div>';
@@ -260,7 +255,7 @@ const places=[
 {city:"QINGDAO · LINYI",title:"바이어 상담 및 유통·물류 연계",img:"logistics",desc:cityProfiles["QINGDAO · LINYI"].lead,x:51,y:39},
 {city:"HEFEI",title:"Anhui Lanningqing Culture Media Co., Ltd. · 현지 운영",img:"studio",desc:cityProfiles.HEFEI.lead,address:"Room B921, Tower B, Weilan Business Port, Zhengwu District, Shushan District, Hefei, Anhui, China",officeLabel:"ANHUI LANNINGQING · HEFEI OFFICE",x:77,y:67}
 ];
-function team(){return '<section class="team-title bigcontainer"><p class="smallcap">OUR NETWORK</p><h1>TEAM</h1><p class="copy" style="margin-top:20px">한국과 중국의 현지 업무 범위와 사무실 정보를 지역별로 확인하실 수 있습니다.</p></section>'+
+function team(){return '<section class="team-title bigcontainer"><p class="smallcap">OUR NETWORK</p><h1>TEAM</h1></section>'+
 '<section class="bigcontainer map-and-info">'+
 '<div class="team-geo-shell"><div class="team-map-heading"><span>COREGATE GLOBAL / NETWORK</span><button type="button" class="team-map-mode" data-geo-switch aria-pressed="false">상세 지도 보기 ↗</button></div>'+
 '<div id="teamGeoMap" class="team-geo-map" role="region" aria-label="실제 한국·중국 지형 지도와 도시 중심 지점">'+

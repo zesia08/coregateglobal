@@ -739,3 +739,9 @@ background:transparent;border:0;border-radius:50%;cursor:pointer;
  .verified-banila-wordmark strong{font-size:clamp(18px,4.45vw,23px)}
  .verified-banila-wordmark small{font-size:clamp(10px,2.4vw,12px);margin-top:4px}
 }
+
+/* Editorial clean-up: let the moving picture, photo grid and actual map speak. */
+.event-page .event-gallery-section{padding-top:72px}
+.team-title{padding-bottom:28px}
+@media(max-width:800px){.event-page .event-gallery-section{padding-top:50px}.team-title{padding-bottom:24px}}
+@media(max-width:540px){.event-page .event-gallery-section{padding-top:38px}}
