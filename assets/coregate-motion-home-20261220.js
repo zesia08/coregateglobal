@@ -14,7 +14,7 @@ const references=[
 {key:"china-market",kind:"trade",title:"한중 소비재 협력 현장",small:"DISTRIBUTION / CHINA",img:"qingdao",alt:"중국 현지 소비재 상담",second:"logistics",body:"중국 현지 소비재 시장 협의와 후속 유통 검토 과정에서 참여한 업무 범위를 소개합니다. 계약·매출 성과는 별도로 확인해야 합니다."},
 {key:"creator",kind:"creator",title:"중국 크리에이터 협업",small:"CONTENT / CREATOR · LIVE",img:"creator",alt:"중국 크리에이터 관련 현장",second:"live",body:"중국 크리에이터와 숏폼·라이브커머스 콘텐츠 기획, 제품 소개 방식, 현지 플랫폼 운영 및 방송 전후 업무를 함께 검토합니다."},
 {key:"education",kind:"education",title:"중국 플랫폼 실무 교육",small:"EDUCATION / TRAINING",img:"education",alt:"중국 플랫폼 교육 현장",second:"education3",body:"중국 플랫폼 운영과 콘텐츠 제작을 이해하도록 돕는 실무 교육 프로그램 관련 기록입니다."},
-{key:"beauty",kind:"beauty",title:"상하이 K뷰티 체험매장",small:"BEAUTY / PLANNING",img:"shop",alt:"상하이 K뷰티 체험매장 기획",second:"brand",body:"한국 화장품을 직접 체험할 수 있는 공간으로 구상 중인 프로젝트입니다. 아직 매장 운영이나 입점 조건이 확정되지 않았습니다."},
+{key:"beauty",kind:"beauty",title:"상하이 K뷰티 체험매장",small:"BEAUTY / PLANNING",img:"shop",alt:"상하이 K뷰티 체험매장 기획",second:"brand",body:"한국 화장품을 직접 체험할 수 있는 공간과 온·오프라인 판매 연결을 기획하는 프로젝트입니다."},
 {key:"partners",kind:"partner",title:"협력업체 소개",small:"K-POP / BUSINESS PARTNERS",img:"brand",alt:"K-POP NEXT STAGE 협력업체 로고 모음",second:"stage",body:"2026 상하이 K-POP NEXT STAGE 행사 자료를 바탕으로 운영·교육·브랜드 협력에 참여한 업체들을 소개합니다."}
 ];
 const cityList=[["SEOUL","브랜드·수출 기획","seoul"],["SHANGHAI","현지 유통·커머스","commerce"],["QINGDAO · LINYI","바이어·물류 협력","logistics"]];
