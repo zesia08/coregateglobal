@@ -680,3 +680,62 @@ background:transparent;border:0;border-radius:50%;cursor:pointer;
  .verified-black-121{font-size:clamp(10px,3.15vw,15px)}
  .verified-black-119,.verified-black-126,.verified-black-127,.verified-black-128,.verified-black-132{font-size:clamp(14px,4vw,20px)}
 }
+
+/* Optical logo-size normalization requested by owner: increase small
+   readable text while keeping all card dimensions and neighboring artwork. */
+.verified-logo-grid .verified-black-wordmark{
+  max-width:100%;overflow-wrap:normal;
+}
+.verified-logo-grid .verified-black-121{
+  font-size:clamp(21px,2.2vw,29px);
+  font-weight:700;
+  letter-spacing:-.035em;
+}
+.verified-logo-grid .verified-black-119{
+  font-size:clamp(23px,2.45vw,31px);
+}
+.verified-logo-grid .verified-black-126,
+.verified-logo-grid .verified-black-127,
+.verified-logo-grid .verified-black-128{
+  font-size:clamp(23px,2.4vw,30px);
+}
+.verified-logo-grid .verified-black-132{
+  font-size:clamp(23px,2.35vw,30px);
+  font-weight:800;
+}
+.verified-logo-grid .verified-banila-card{background:#fff!important}
+.verified-banila-wordmark{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;height:100%;
+  color:#111;text-align:center;line-height:1.08;
+  font-family:Arial,"Helvetica Neue","Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.verified-banila-wordmark strong{
+  display:block;font-size:clamp(23px,2.35vw,30px);
+  font-weight:800;letter-spacing:.012em;white-space:nowrap;
+}
+.verified-banila-wordmark small{
+  margin-top:8px;font-size:clamp(11px,1.17vw,15px);
+  font-weight:600;letter-spacing:.19em;white-space:nowrap;
+}
+@media(max-width:720px){
+ .verified-logo-grid .verified-black-121{font-size:clamp(17px,3.05vw,23px)}
+ .verified-logo-grid .verified-black-119,
+ .verified-logo-grid .verified-black-126,
+ .verified-logo-grid .verified-black-127,
+ .verified-logo-grid .verified-black-128,
+ .verified-logo-grid .verified-black-132{font-size:clamp(19px,3.4vw,26px)}
+ .verified-banila-wordmark strong{font-size:clamp(18px,3.5vw,26px)}
+ .verified-banila-wordmark small{font-size:clamp(10px,1.95vw,14px);margin-top:5px}
+}
+@media(max-width:510px){
+ .verified-logo-grid .verified-black-121{font-size:clamp(14px,3.7vw,19px);letter-spacing:-.045em}
+ .verified-logo-grid .verified-black-119,
+ .verified-logo-grid .verified-black-126,
+ .verified-logo-grid .verified-black-127,
+ .verified-logo-grid .verified-black-128,
+ .verified-logo-grid .verified-black-132{font-size:clamp(18px,4.4vw,23px)}
+ .verified-banila-wordmark strong{font-size:clamp(18px,4.45vw,23px)}
+ .verified-banila-wordmark small{font-size:clamp(10px,2.4vw,12px);margin-top:4px}
+}

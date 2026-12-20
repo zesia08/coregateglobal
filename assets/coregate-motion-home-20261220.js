@@ -127,6 +127,11 @@ const cleanBlackWordmarks={
 };
 function actualPartnerLogoCard(item){
  const label=actualInstitutionNames[item.id] || item.name.replace(/\\.png$/i,"").replace(/_/g," ");
+ // BANILA CO's original source has large internal white margins, making the
+ // readable lettering much smaller than neighboring logos. Use a crisp wordmark
+ // with the same existing visible name/subline, without introducing a new brand.
+ if(item.source==="event" && item.id==="29")return '<div class="verified-logo-card verified-black-wordmark-card verified-banila-card" role="listitem" aria-label="BANILA CO">'+
+ '<span class="verified-banila-wordmark"><strong>BANILA CO</strong><small>芭 妮 兰</small></span></div>';
  const clean=item.source==="company" ? cleanBlackWordmarks[item.id] : null;
  if(clean)return '<div class="verified-logo-card verified-black-wordmark-card" role="listitem" aria-label="'+clean+'">'+
  '<span class="verified-black-wordmark verified-black-'+item.id+'" role="img" aria-label="'+clean+'">'+clean+'</span></div>';
